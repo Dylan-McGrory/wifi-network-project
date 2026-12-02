@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summary / References | How a Home Wireless Network Works</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">How a Home Wireless Network Works</a>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html"><span class="num">1</span> Home</a></li>
+      <li><a href="building-network.html"><span class="num">2</span> The Home Network</a></li>
+      <li><a href="picking-an-ap.html"><span class="num">3</span> How a Device Picks an AP</a></li>
+      <li><a href="roaming.html"><span class="num">4</span> Roaming Between APs</a></li>
+      <li><a href="speeds.html"><span class="num">5</span> Why Speeds Change</a></li>
+      <li><a href="crowds.html"><span class="num">6</span> How Networks Handle Crowds</a></li>
+      <li><a href="summary.html" aria-current="page"><span class="num">7</span> Summary / References</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Summary and References</h1>
+    <p class="lead">The answers to the three guiding questions, side by side, plus the sources used throughout the site.</p>
+
+    <h2>1. How is the network built?</h2>
+    <ul>
+      <li>Wi-Fi is only the first hop. Behind every access point is a <strong>wired backbone</strong>: modem, router, a main switch, and in a multi-floor house a second switch connected by a single <strong>uplink</strong>.</li>
+      <li><strong>Ethernet runs</strong> connect each AP to a switch, and <strong>Power over Ethernet</strong> powers the AP through the same cable.</li>
+      <li>Several wired APs placed close to people beat one powerful router in a corner, because every room gets a strong signal and every AP gets a full-speed wired connection.</li>
+      <li>A large building uses the same pieces at a bigger scale: core switches, a wiring closet on every floor, fiber uplinks and hundreds of APs.</li>
+    </ul>
+
+    <h2>2. Why did my device connect to <em>that</em> access point?</h2>
+    <ul>
+      <li>Your device hears every nearby AP and measures each one's <strong>signal strength (RSSI, in dBm)</strong>. Distance, walls and floors all weaken it.</li>
+      <li>By default it joins the <strong>strongest signal</strong>, often with a preference for the faster 5 or 6 GHz bands. The device decides, not the network.</li>
+      <li>Once connected, it stays until the signal drops below its <strong>roam trigger</strong> (for example -70 dBm on an iPhone). Devices that hang on too long are <strong>sticky clients</strong>.</li>
+      <li>Networks can guide the choice with <strong>802.11k</strong> (neighbor lists), <strong>802.11v</strong> (move suggestions), <strong>802.11r</strong> (fast handoffs), <strong>band steering</strong> and <strong>load balancing</strong>.</li>
+    </ul>
+
+    <h2>3. Why does my speed change?</h2>
+    <ul>
+      <li><strong>Weaker signal</strong> means a slower data rate for that device.</li>
+      <li>Devices on an AP <strong>share its airtime</strong>, so more active devices means a smaller share each; slow devices use up more than their share.</li>
+      <li>Nearby APs on the <strong>same channel</strong> must take turns too.</li>
+      <li>No device can go faster than the <strong>wired uplink</strong> or the <strong>internet plan</strong> behind it.</li>
+      <li><strong>Wired devices</strong> avoid all of the above, and free up airtime for everyone else.</li>
+    </ul>
+
+    <h2>Unmanaged vs. managed networks</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Unmanaged</th><th scope="col">Managed (controller or AP management app)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">AP selection</th><td>Every device picks the strongest signal on its own</td><td>Band steering and load balancing guide devices to less busy APs and faster bands</td></tr>
+          <tr><th scope="row">Roaming</th><td>Devices roam late; sticky clients are common</td><td>802.11k, 802.11v and 802.11r make roaming earlier and faster</td></tr>
+          <tr><th scope="row">Channels and power</th><td>Set by hand or left on defaults; neighbors may collide</td><td>Chosen and adjusted automatically to avoid overlap</td></tr>
+          <tr><th scope="row">Crowds</th><td>One AP overloads while others sit idle</td><td>Load is spread across nearby APs</td></tr>
+          <tr><th scope="row">User speed</th><td>Uneven; the busiest AP is slow for everyone on it</td><td>More even; the network's full capacity gets used</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Try the interactive features</h2>
+    <ul>
+      <li><a href="building-network.html">The Home Network</a>: explore each part, trace a connection, unplug cables and APs, and see each AP's details on the floor plans.</li>
+      <li><a href="picking-an-ap.html">How a Device Picks an AP</a>: move a phone around the house and watch the signal change.</li>
+      <li><a href="speeds.html">Why Speeds Change</a>: share one AP between more and more devices.</li>
+      <li><a href="crowds.html">How Networks Handle Crowds</a>: switch load balancing and band steering on and off.</li>
+    </ul>
+
+    <h2>References</h2>
+    <ol class="references">
+      <li>IEEE, <cite>IEEE Std 802.11-2020: Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications</cite>, 2021. Includes the 802.11k, 802.11r and 802.11v amendments. <a href="https://standards.ieee.org/ieee/802.11/7028/">standards.ieee.org/ieee/802.11/7028</a></li>
+      <li>Ethernet Alliance, <cite>Overview of 802.3bt: Power over Ethernet Standard</cite>, 2019. <a href="https://ethernetalliance.org/wp-content/uploads/2019/12/WP_EA_Overview8023bt_V2p1_FINAL.pdf">ethernetalliance.org</a></li>
+      <li>Apple, <cite>Wi-Fi roaming support in Apple devices</cite>, Apple Platform Deployment. <a href="https://support.apple.com/guide/deployment/dep98f116c0f/web">support.apple.com</a></li>
+      <li>Cisco, <cite>Why the 802.11k and Neighbor Report are Important?</cite>, Cisco Blogs, 2015. <a href="https://blogs.cisco.com/networking/why-the-802-11k-and-neighbor-report-are-important">blogs.cisco.com</a></li>
+      <li>Cisco, <cite>What is 802.11r? Why is this Important?</cite>, Cisco Blogs. <a href="https://blogs.cisco.com/networking/what-is-802-11r-why-is-this-important">blogs.cisco.com</a></li>
+      <li>Cisco, <cite>Load Balancing and Band Select on the Cisco Wireless LAN Controller</cite>, Cisco Community. <a href="https://community.cisco.com/t5/wireless-mobility-knowledge-base/load-balancing-and-band-select-on-the-cisco-wireless-lan/ta-p/3128513">community.cisco.com</a></li>
+      <li>HPE Aruba Networking, <cite>Wi-Fi 6E Design and Deployment</cite>, technical documentation. <a href="https://arubanetworking.hpe.com/techdocs/aos/wifi-design-deploy/generations/wifi6e/">arubanetworking.hpe.com</a></li>
+      <li>Wi-Fi Alliance, <cite>Wi-Fi 6E Highlights</cite>. <a href="https://www.wi-fi.org/system/files/Wi-Fi6EHighlights.pdf">wi-fi.org</a></li>
+    </ol>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="prev" href="crowds.html">&larr; How Networks Handle Crowds</a>
+      <span></span>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS 582 Final Project</p>
+  </footer>
+</body>
+</html>

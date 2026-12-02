@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" font-family="Segoe UI, Arial, sans-serif">
+  <title>Signal from AP1 and AP4 along the walk from the living room to the primary bedroom</title>
+  <rect width="800" height="370" fill="#ffffff"/>
+  <line x1="90" y1="40.0" x2="760" y2="40.0" stroke="#e4e7eb"/><text x="80" y="44.0" font-size="11" fill="#52606d" text-anchor="end">-40</text><line x1="90" y1="90.0" x2="760" y2="90.0" stroke="#e4e7eb"/><text x="80" y="94.0" font-size="11" fill="#52606d" text-anchor="end">-50</text><line x1="90" y1="140.0" x2="760" y2="140.0" stroke="#e4e7eb"/><text x="80" y="144.0" font-size="11" fill="#52606d" text-anchor="end">-60</text><line x1="90" y1="190.0" x2="760" y2="190.0" stroke="#e4e7eb"/><text x="80" y="194.0" font-size="11" fill="#52606d" text-anchor="end">-70</text><line x1="90" y1="240.0" x2="760" y2="240.0" stroke="#e4e7eb"/><text x="80" y="244.0" font-size="11" fill="#52606d" text-anchor="end">-80</text><line x1="90" y1="290.0" x2="760" y2="290.0" stroke="#e4e7eb"/><text x="80" y="294.0" font-size="11" fill="#52606d" text-anchor="end">-90</text>
+  <line x1="90" y1="290" x2="760" y2="290" stroke="#9aa5b1"/>
+  <text x="90.0" y="310" font-size="11" fill="#52606d" text-anchor="start">Living room</text><text x="344.6" y="310" font-size="11" fill="#52606d" text-anchor="middle">Stairs</text><text x="532.2" y="310" font-size="11" fill="#52606d" text-anchor="middle">Upstairs hallway</text><text x="760.0" y="310" font-size="11" fill="#52606d" text-anchor="end">Primary bedroom</text>
+  <text x="20" y="165" font-size="11" fill="#52606d" text-anchor="middle" transform="rotate(-90 20 165)">Signal strength (dBm)</text>
+
+  <line x1="90" y1="190.0" x2="760" y2="190.0" stroke="#cf222e" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="96" y="184.0" font-size="11" fill="#a40e26">Roam trigger: iPhone starts looking below -70 dBm</text>
+
+  <polyline points="90.0,65.0 101.2,69.6 112.3,73.7 123.5,77.5 134.7,81.2 145.8,84.8 157.0,88.3 168.2,91.8 179.3,95.2 190.5,98.5 201.7,101.9 212.8,105.2 224.0,108.5 235.2,111.7 246.3,114.9 257.5,118.1 268.7,121.3 279.8,124.5 291.0,127.6 302.2,130.7 313.3,133.8 324.5,136.9 335.7,140.0 346.8,143.1 358.0,146.1 369.2,149.1 380.3,152.2 391.5,155.2 402.7,158.2 413.8,161.2 425.0,164.1 436.2,167.1 447.3,170.1 458.5,173.0 469.7,176.0 480.8,178.9 492.0,181.8 503.2,184.7 514.3,187.6 525.5,190.5 536.7,193.4 547.8,196.3 559.0,199.2 570.2,202.1 581.3,204.9 592.5,207.8 603.7,210.7 614.8,213.5 626.0,216.3 637.2,219.2 648.3,222.0 659.5,224.8 670.7,227.6 681.8,230.5 693.0,233.3 704.2,236.1 715.3,238.9 726.5,241.7 737.7,244.4 748.8,247.2 760.0,250.0" fill="none" stroke="#1f6feb" stroke-width="3"/>
+  <polyline points="90.0,265.0 101.2,264.0 112.3,262.7 123.5,261.0 134.7,259.2 145.8,257.3 157.0,255.2 168.2,253.1 179.3,250.8 190.5,248.4 201.7,246.0 212.8,243.5 224.0,240.9 235.2,238.3 246.3,235.6 257.5,232.8 268.7,230.0 279.8,227.2 291.0,224.2 302.2,221.3 313.3,218.3 324.5,215.2 335.7,212.1 346.8,208.9 358.0,205.7 369.2,202.5 380.3,199.2 391.5,195.9 402.7,192.6 413.8,189.2 425.0,185.8 436.2,182.4 447.3,178.9 458.5,175.4 469.7,171.8 480.8,168.2 492.0,164.6 503.2,161.0 514.3,157.3 525.5,153.6 536.7,149.9 547.8,146.1 559.0,142.4 570.2,138.5 581.3,134.7 592.5,130.8 603.7,127.0 614.8,123.0 626.0,119.1 637.2,115.1 648.3,111.1 659.5,107.1 670.7,103.1 681.8,99.0 693.0,95.0 704.2,90.9 715.3,86.7 726.5,82.6 737.7,78.4 748.8,74.2 760.0,70.0" fill="none" stroke="#0e7c86" stroke-width="3"/>
+
+  <line x1="532.2" y1="40" x2="532.2" y2="290" stroke="#1a7f37" stroke-width="2"/>
+  <circle cx="532.2" cy="151.4" r="5" fill="#1a7f37"/>
+  <text x="524.2" y="54" font-size="12" font-weight="700" fill="#1a7f37" text-anchor="end">Good roam:</text>
+  <text x="524.2" y="69" font-size="12" fill="#1a7f37" text-anchor="end">switches to AP4 here</text>
+
+  <circle cx="760.0" cy="250.0" r="5" fill="#cf222e"/>
+  <text x="750.0" y="270.0" font-size="12" font-weight="700" fill="#a40e26" text-anchor="end">Sticky client: still on AP1 at -82 dBm</text>
+
+  <g font-size="12" fill="#1f2933">
+    <line x1="90" y1="345" x2="120" y2="345" stroke="#1f6feb" stroke-width="3"/><text x="128" y="349">AP1 (living room)</text>
+    <line x1="260" y1="345" x2="290" y2="345" stroke="#0e7c86" stroke-width="3"/><text x="298" y="349">AP4 (primary bedroom)</text>
+    <text x="760" y="349" text-anchor="end" fill="#7b8794" font-style="italic">Illustrative values</text>
+  </g>
+</svg>

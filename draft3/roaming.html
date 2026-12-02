@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roaming Between APs | How a Home Wireless Network Works</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">How a Home Wireless Network Works</a>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html"><span class="num">1</span> Home</a></li>
+      <li><a href="building-network.html"><span class="num">2</span> The Home Network</a></li>
+      <li><a href="picking-an-ap.html"><span class="num">3</span> How a Device Picks an AP</a></li>
+      <li><a href="roaming.html" aria-current="page"><span class="num">4</span> Roaming Between APs</a></li>
+      <li><a href="speeds.html"><span class="num">5</span> Why Speeds Change</a></li>
+      <li><a href="crowds.html"><span class="num">6</span> How Networks Handle Crowds</a></li>
+      <li><a href="summary.html"><span class="num">7</span> Summary / References</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Roaming Between APs</h1>
+    <p class="lead">Start a video call in the living room, then walk upstairs to the primary bedroom. Your phone begins on AP1 and should finish on AP4. Roaming is how a device hands its connection from one access point to the next without leaving the network.</p>
+
+    <figure>
+      <img src="images/roaming-before-after.svg" alt="Two views of the house. Before: a person on a video call has walked from the living room up the stairs into the bedroom, but the phone is still connected to AP1 downstairs at -80 dBm, while AP4 in the same room offers -48 dBm and goes unused. After: the phone has roamed to AP4 at -48 dBm.">
+      <figcaption>Figure 5. The same walk, before and after the phone roams from AP1 to AP4.</figcaption>
+    </figure>
+
+    <h2>What roaming is</h2>
+    <p>All four access points in the house broadcast the same network name (SSID), so to your phone they are one network with four doors. Roaming means closing one door and walking through another: the phone disconnects from AP1 and connects to AP4. Because it stays on the same network, it keeps the same IP address, and a call or download can carry on, as long as the switch happens quickly.</p>
+    <div class="callout">
+      <p class="callout-title">Key idea</p>
+      <p>The <em>device</em> decides when to roam and where to go. Access points can only give hints, which is why two phones in the same spot can behave differently.</p>
+    </div>
+
+    <h2>When does a device decide to roam?</h2>
+    <p>Devices do not jump to a new AP every time a stronger one appears. Constantly switching would waste battery and interrupt traffic. Instead, each device has a <strong>roam trigger</strong>: a signal level below which it starts looking for a better AP. Apple documents its own values: iPhone and iPad start scanning when the current signal drops below <strong>-70 dBm</strong>, and Mac computers below <strong>-75 dBm</strong>.</p>
+    <p>Crossing the trigger is not enough on its own. The new AP must also be clearly better. An iPhone in the middle of sending data wants a candidate at least <strong>8 dB stronger</strong> than its current AP, and an idle one wants 12 dB. Other manufacturers use their own, often unpublished, values.</p>
+
+    <figure>
+      <img src="images/roaming-signal.svg" alt="Line chart of signal strength along the walk from the living room to the primary bedroom. AP1's signal falls from -45 to -82 dBm and AP4's rises from -85 to -46 dBm. A dashed line marks the -70 dBm roam trigger. A well-behaved phone switches to AP4 in the upstairs hallway, where AP1 has dropped to -70 dBm and AP4 is 8 dB stronger. A sticky client stays on AP1 all the way to the bedroom at -82 dBm.">
+      <figcaption>Figure 6. Signal from AP1 and AP4 along the walk. A well-behaved phone roams in the hallway; a sticky client hangs on to AP1. Illustrative values.</figcaption>
+    </figure>
+
+    <h2>Sticky clients</h2>
+    <p>A <strong>sticky client</strong> is a device that holds on to its current AP long after a much better one is available, like the phone in Figure 5 still using AP1 from the bedroom. It happens because a weak connection still <em>works</em>, and many devices only look around once the signal is very low or the connection fails.</p>
+    <p>Sticky clients hurt more than just their owner. A device at -80 dBm sends data slowly, so each transmission takes longer and uses more of AP1's shared airtime. Everyone else on AP1 slows down too (see <a href="speeds.html">Why Speeds Change</a>).</p>
+    <p>Network designers reduce sticky clients in a few ways:</p>
+    <ul>
+      <li><strong>Sensible transmit power.</strong> If AP1 shouts at full power, its signal stays above the roam trigger far into the bedroom, so the phone never starts looking. Turning power down makes each AP's area smaller and roaming happen sooner.</li>
+      <li><strong>Designing for the device's trigger.</strong> Apple notes that if coverage areas are designed to overlap at -67 dBm, its devices stay on the current AP longer than expected, because they do not start looking until -70 dBm.</li>
+      <li><strong>Helping the device decide</strong> with the 802.11k, 802.11v and 802.11r standards below.</li>
+    </ul>
+
+    <h2>What happens during a roam</h2>
+    <ol class="path">
+      <li><strong>Notice:</strong> the signal from the current AP drops below the device's roam trigger.</li>
+      <li><strong>Search:</strong> the device scans for other APs with the same network name. Scanning every channel on every band takes time.</li>
+      <li><strong>Choose:</strong> it picks the candidate with the best signal, if it is enough stronger than the current one.</li>
+      <li><strong>Reconnect:</strong> it joins the new AP and repeats the security handshake to set up fresh encryption keys. On networks that check a username and password against a server for every connection, common in businesses, this step can interrupt a call noticeably.</li>
+    </ol>
+
+    <h2>How 802.11k, 802.11v and 802.11r help</h2>
+    <p>Three amendments to the Wi-Fi standard, now part of the main IEEE 802.11 standard, each speed up one of these steps. Most current phones, laptops and access points support them.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Standard</th><th scope="col">What it does</th><th scope="col">Which step it improves</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">802.11k<br><span class="subtle">Radio measurement</span></th><td>The AP gives the device a <strong>neighbor report</strong>: a list of nearby APs on the same network and the channels they use. The device only needs to check those few channels.</td><td>Search: faster and less battery spent scanning.</td></tr>
+          <tr><th scope="row">802.11v<br><span class="subtle">Network management</span></th><td>The network can send a <strong>BSS transition request</strong>, effectively saying &ldquo;you would be better off on AP4,&rdquo; often with a list of suggested APs. The device can still say no.</td><td>Choose: helps sticky clients move and lets the network spread load.</td></tr>
+          <tr><th scope="row">802.11r<br><span class="subtle">Fast BSS Transition</span></th><td>The security keys for the next AP are set up <strong>before</strong> the device moves, so it does not repeat the full handshake after it arrives.</td><td>Reconnect: a much shorter gap, which matters most for voice and video calls.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In the example house, the phone on the video call would get a neighbor report listing AP3 and AP4 (802.11k), the network could nudge it toward AP4 as AP1 fades (802.11v), and the switch itself would be quick enough that the call does not freeze (802.11r).</p>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="prev" href="picking-an-ap.html">&larr; How a Device Picks an AP</a>
+      <a class="next" href="speeds.html">Why Speeds Change &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS 582 Final Project</p>
+  </footer>
+</body>
+</html>
