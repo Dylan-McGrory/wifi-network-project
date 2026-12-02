@@ -4,68 +4,55 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How a Large-Building Wireless Network Works</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-title" href="index.html">How a Large-Building Wireless Network Works</a>
-    <span class="draft-tag">Draft 1</span>
-  </header>
-
-  <nav class="site-nav" aria-label="Main navigation">
-    <ul>
-      <li><a href="index.html" aria-current="page"><span class="num">1</span> Home</a></li>
-      <li><a href="building-network.html"><span class="num">2</span> The Building Network</a></li>
-      <li><a href="picking-an-ap.html"><span class="num">3</span> How a Device Picks an AP</a></li>
-      <li><a href="roaming.html"><span class="num">4</span> Roaming Between APs</a></li>
-      <li><a href="speeds.html"><span class="num">5</span> Why Speeds Change</a></li>
-      <li><a href="crowds.html"><span class="num">6</span> How Networks Handle Crowds</a></li>
-      <li><a href="summary.html"><span class="num">7</span> Summary / References</a></li>
-    </ul>
-  </nav>
-
   <main>
     <h1>How a Large-Building Wireless Network Works</h1>
-    <p class="lead">Every day, thousands of people walk into large buildings such as campuses, offices and hospitals, open their laptops and phones, and expect Wi-Fi to simply work. Behind that connection is a full enterprise network: a wired backbone of switches and Ethernet cabling running through every floor, feeding dozens of wireless access points (APs) that share radio channels across the building. This site is an illustrated walkthrough of how that network is built, how your device decides which access point to use, and why the speed you get changes as you move around or as a room fills up with people.</p>
+    <p class="lead">CS 582 Final Project. An illustrated walkthrough of how an enterprise network is built, how devices choose an access point, and why connection speeds change. Each version of the site is kept below.</p>
 
-    <section>
-      <h2>Three guiding questions</h2>
-      <ol class="questions">
-        <li>
-          <strong>How is the network built?</strong>
-          <span>How the access points, switches and Ethernet cabling connect throughout a building.</span>
-        </li>
-        <li>
-          <strong>Why did my device connect to <em>that</em> access point?</strong>
-          <span>How devices choose an AP based on signal strength (RSSI), band (2.4 / 5 / 6 GHz) and network guidance, and how roaming works as users move around.</span>
-        </li>
-        <li>
-          <strong>Why does my speed change?</strong>
-          <span>How distance, walls, the number of users sharing an AP, interference between APs, slow devices and wired uplink bottlenecks affect each user's connection speed.</span>
-        </li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>Site map</h2>
-      <ol class="sitemap">
-        <li><a href="building-network.html">The Building Network</a>: the wired backbone and where the APs live.</li>
-        <li><a href="picking-an-ap.html">How a Device Picks an AP</a>: signal strength, bands and the default selection rule.</li>
-        <li><a href="roaming.html">Roaming Between APs</a>: what happens as you walk through the building.</li>
-        <li><a href="speeds.html">Why Speeds Change</a>: the factors that raise or lower each user's speed.</li>
-        <li><a href="crowds.html">How Networks Handle Crowds</a>: controllers, load balancing and band steering.</li>
-        <li><a href="summary.html">Summary / References</a>: key takeaways and sources.</li>
-      </ol>
-    </section>
-
-    <nav class="pager" aria-label="Page navigation">
-      <span></span>
-      <a class="next" href="building-network.html">The Building Network &rarr;</a>
-    </nav>
+    <ul class="versions">
+      <li>
+        <a class="version" href="draft1/index.html">
+          <div class="version-top">
+            <h2>Draft 1 <span class="subtitle">&middot; Concept and Structure</span></h2>
+            <span class="status ready">Available</span>
+          </div>
+          <p>Site skeleton with navigation between all seven pages, the home page and three guiding questions, outline content for every other page, and a rough floor plan sketch.</p>
+        </a>
+      </li>
+      <li>
+        <a class="version" href="draft2/index.html">
+          <div class="version-top">
+            <h2>Draft 2 <span class="subtitle">&middot; Core Content and Diagrams</span></h2>
+            <span class="status">Coming soon</span>
+          </div>
+          <p>Complete Building Network and How a Device Picks an AP pages with full diagrams, a first draft of Why Speeds Change, and a consistent visual style.</p>
+        </a>
+      </li>
+      <li>
+        <a class="version" href="draft3/index.html">
+          <div class="version-top">
+            <h2>Draft 3 <span class="subtitle">&middot; All Content Plus Interactivity</span></h2>
+            <span class="status">Coming soon</span>
+          </div>
+          <p>Every page complete, AP hover info on the floor plan, a users-per-room speed slider, and the Summary and References page.</p>
+        </a>
+      </li>
+      <li>
+        <a class="version" href="final/index.html">
+          <div class="version-top">
+            <h2>Final Version <span class="subtitle">&middot; Polished and Presentation-Ready</span></h2>
+            <span class="status">Coming soon</span>
+          </div>
+          <p>All seven pages proofread and technically accurate, polished design, tested interactive features on desktop and mobile, a glossary and a complete reference list.</p>
+        </a>
+      </li>
+    </ul>
   </main>
 
-  <footer class="site-footer">
-    <p>CS 582 Final Project &middot; Draft 1 (concept and structure). Content on this page is a placeholder outline.</p>
+  <footer>
+    <p>CS 582 Final Project</p>
   </footer>
 </body>
 </html>
