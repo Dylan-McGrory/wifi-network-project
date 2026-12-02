@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Building Network | How a Large-Building Wireless Network Works</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">How a Large-Building Wireless Network Works</a>
+    <span class="draft-tag">Draft 1</span>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html"><span class="num">1</span> Home</a></li>
+      <li><a href="building-network.html" aria-current="page"><span class="num">2</span> The Building Network</a></li>
+      <li><a href="picking-an-ap.html"><span class="num">3</span> How a Device Picks an AP</a></li>
+      <li><a href="roaming.html"><span class="num">4</span> Roaming Between APs</a></li>
+      <li><a href="speeds.html"><span class="num">5</span> Why Speeds Change</a></li>
+      <li><a href="crowds.html"><span class="num">6</span> How Networks Handle Crowds</a></li>
+      <li><a href="summary.html"><span class="num">7</span> Summary / References</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>The Building Network</h1>
+    <p class="lead">Before any device can get on Wi-Fi, the building needs a wired network to carry traffic between every access point and the rest of the internet.</p>
+
+    <section class="placeholder">
+      <h2>What this page will cover</h2>
+      <ul>
+        <li>The <strong>core switch</strong>: the central point where all floors connect and traffic leaves for the internet.</li>
+        <li>A <strong>switch on each floor</strong>, usually in a wiring closet, linked back to the core by an uplink.</li>
+        <li><strong>Ethernet runs</strong> from each floor switch out to the access points in the ceiling.</li>
+        <li><strong>Power over Ethernet (PoE)</strong>: how a single cable both powers the AP and carries its data.</li>
+        <li><strong>Wall ports</strong> for wired devices such as desktops, printers and phones.</li>
+        <li>How the wired and wireless sides connect, and what each component does.</li>
+        <li>Planned diagram: a 2&ndash;3 floor cutaway of the building showing the full wired and wireless layout.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Rough floor plan sketch</h2>
+      <p>A first sketch of a single-story house, showing approximate access point locations. Shaded circles show rough coverage areas. A switch in the utility closet feeds each AP over Ethernet, with Power over Ethernet (PoE) supplying the AP's power on the same cable.</p>
+      <figure class="floorplan">
+        <img src="images/floor-plan.svg" alt="Rough floor plan of a single-story house: three bedrooms and a bathroom along the top, a hallway through the middle, and a utility closet, kitchen, dining room and living room along the bottom. A switch in the utility closet connects by Ethernet to three access points in the hallway, living room and primary bedroom, each with an approximate coverage circle.">
+        <figcaption>Figure 1. Rough floor plan concept (single-story house, three APs). Not to scale.</figcaption>
+      </figure>
+    </section>
+
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="prev" href="index.html">&larr; Home</a>
+      <a class="next" href="picking-an-ap.html">How a Device Picks an AP &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS 582 Final Project &middot; Draft 1 (concept and structure). Content on this page is a placeholder outline.</p>
+  </footer>
+</body>
+</html>
