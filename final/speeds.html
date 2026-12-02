@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Speeds Change | How a Home Wireless Network Works</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="site-title" href="index.html">How a Home Wireless Network Works</a>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html"><span class="num">1</span> Home</a></li>
+      <li><a href="building-network.html"><span class="num">2</span> The Home Network</a></li>
+      <li><a href="picking-an-ap.html"><span class="num">3</span> How a Device Picks an AP</a></li>
+      <li><a href="roaming.html"><span class="num">4</span> Roaming Between APs</a></li>
+      <li><a href="speeds.html" aria-current="page"><span class="num">5</span> Why Speeds Change</a></li>
+      <li><a href="crowds.html"><span class="num">6</span> How Networks Handle Crowds</a></li>
+      <li><a href="summary.html"><span class="num">7</span> Summary / References</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <h1>Why Speeds Change</h1>
+    <p class="lead">Two people on the same Wi-Fi network, in the same house, can get very different speeds. Even one device can be fast in one room and slow in the next. These are the main reasons why.</p>
+
+    <figure>
+      <img src="images/busy-room.svg" alt="Two panels. On the left, a quiet evening: AP1 serves 2 devices, its airtime bar is split in two, and each device gets about 300 Mbps. On the right, a party in the living room: AP1 serves 16 devices, its airtime bar is split into 16 slices, and each device gets about 38 Mbps.">
+      <figcaption>Figure 7. The same access point, shared by 2 devices and by 16. Illustrative numbers.</figcaption>
+    </figure>
+
+    <h3>1. Distance, walls and floors</h3>
+    <p>As the signal gets weaker, the device and the <a class="term" href="summary.html#g-ap" data-term="ap">AP</a> switch to a slower, more robust way of encoding data, known as a lower <a class="term" href="summary.html#g-mcs" data-term="mcs">MCS</a> (modulation and coding scheme), so that it still gets through. A laptop next to AP4 might connect at several hundred megabits per second; the same laptop downstairs in the kitchen, reaching AP4 through the floor, might get a small fraction of that.</p>
+
+    <h3>2. Airtime sharing</h3>
+    <p>All devices on an AP's <a class="term" href="summary.html#g-channel" data-term="channel">channel</a> share the same slice of radio spectrum, and they largely take turns using it. The more devices are actively sending or receiving, the smaller each one's share of <a class="term" href="summary.html#g-airtime" data-term="airtime">airtime</a>. Newer standards (Wi-Fi 6 and later) let an AP serve several devices in the same moment in some cases, but the channel is still a shared resource.</p>
+
+    <figure class="interactive" id="speed-slider">
+      <div class="slider-controls">
+        <div class="slider-row">
+          <label for="device-count">Active devices on AP1</label>
+          <input type="range" id="device-count" min="1" max="30" value="4">
+          <output class="device-count-out" for="device-count"></output>
+        </div>
+        <div class="slider-row">
+          <label for="internet-plan">Internet plan</label>
+          <select id="internet-plan">
+            <option value="300">300 Mbps</option>
+            <option value="500">500 Mbps</option>
+            <option value="1000" selected>1 Gbps</option>
+          </select>
+        </div>
+      </div>
+      <div class="share-devices" aria-hidden="true"></div>
+      <div class="share-bar" aria-hidden="true"></div>
+      <p class="speed-out" aria-live="polite"></p>
+      <p class="bottleneck"></p>
+      <p class="model-note">Assumes AP1 delivers about 600 Mbps of real throughput and every device is downloading at the same time, sharing evenly. Real speeds are also lowered by weak signals and slow devices.</p>
+      <noscript><p class="panel-hint">Turn on JavaScript to use the slider.</p></noscript>
+      <figcaption>Figure 8. Try it: drag the slider to add devices to one access point and see each device's share.</figcaption>
+    </figure>
+
+    <h3>3. Slow devices</h3>
+    <p>An older smart TV or a device far from the AP sends data at a low rate, so it takes longer to send the same amount of data and uses more airtime. Because airtime is shared, one slow device can slow down every other device on the same AP. This is also why <a href="roaming.html">sticky clients</a> that cling to a distant AP are a problem for everyone.</p>
+
+    <h3>4. Co-channel interference</h3>
+    <p>If two access points within hearing range of each other use the same channel, they have to take turns too, even if they belong to different networks. A neighbor's Wi-Fi on your channel counts. Giving nearby APs different channels (for example, AP1 and AP2 on different 5 GHz channels) and keeping transmit power no higher than needed reduces this. Managed networks can do both automatically (see <a href="crowds.html">How Networks Handle Crowds</a>).</p>
+
+    <h3>5. Wired uplink bottleneck</h3>
+    <p>An access point can only be as fast as the wired connection behind it. Both upstairs APs share the single 1 Gbps <a class="term" href="summary.html#g-uplink" data-term="uplink">uplink</a> to the main switch, and everyone in the house shares the internet plan. If the plan is 500 Mbps, no device can download faster than that, however strong its Wi-Fi is. An old cable or a 100 Mbps switch port can quietly cap an AP as well.</p>
+
+    <h3>6. Wired vs. wireless</h3>
+    <p>A device plugged into a wall port, or straight into a switch, gets its own dedicated link: no airtime sharing, no interference and no weak signal. That is why the TV and the office desktop in the example house are wired, which also frees up airtime for the devices that have to be wireless.</p>
+
+    <h2>Summary of factors</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Factor</th><th scope="col">What causes it</th><th scope="col">Effect on users</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Distance, walls, floors</th><td>Signal weakens as it travels and passes through materials</td><td>Lower data rate for that device</td></tr>
+          <tr><th scope="row">Airtime sharing</th><td>Many active devices on one AP and channel</td><td>Each device gets a smaller share</td></tr>
+          <tr><th scope="row">Slow devices</th><td>Old or distant devices transmitting at low rates</td><td>Everyone on that AP slows down</td></tr>
+          <tr><th scope="row">Co-channel interference</th><td>Nearby APs (yours or a neighbor's) on the same channel</td><td>APs take turns, so everyone gets less airtime</td></tr>
+          <tr><th scope="row">Wired uplink bottleneck</th><td>Shared uplink, slow cable or port, internet plan limit</td><td>A speed cap no matter how good the Wi-Fi is</td></tr>
+          <tr><th scope="row">Wired vs. wireless</th><td>Wall ports give a dedicated connection</td><td>Wired devices are faster and more consistent</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What helps</h2>
+    <ul>
+      <li><strong>Wire what does not move.</strong> TVs, game consoles and desktops on wall ports free up airtime for phones and laptops.</li>
+      <li><strong>Put access points where people are,</strong> so devices connect with a strong signal and a fast data rate.</li>
+      <li><strong>Use 5 GHz and 6 GHz</strong> where possible; <a class="term" href="summary.html#g-band-steering" data-term="band-steering">band steering</a> can help devices get there.</li>
+      <li><strong>Give neighboring APs different channels</strong> and avoid turning transmit power higher than needed.</li>
+      <li><strong>Check the wired side:</strong> the uplink, the cables and the internet plan set the ceiling for every device.</li>
+    </ul>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="prev" href="roaming.html">&larr; Roaming Between APs</a>
+      <a class="next" href="crowds.html">How Networks Handle Crowds &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS 582 Final Project</p>
+  </footer>
+  <script src="js/speed-slider.js" defer></script>
+  <script src="js/glossary.js" defer></script>
+</body>
+</html>

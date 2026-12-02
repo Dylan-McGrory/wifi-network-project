@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Home Network | How a Home Wireless Network Works</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="site-title" href="index.html">How a Home Wireless Network Works</a>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html"><span class="num">1</span> Home</a></li>
+      <li><a href="building-network.html" aria-current="page"><span class="num">2</span> The Home Network</a></li>
+      <li><a href="picking-an-ap.html"><span class="num">3</span> How a Device Picks an AP</a></li>
+      <li><a href="roaming.html"><span class="num">4</span> Roaming Between APs</a></li>
+      <li><a href="speeds.html"><span class="num">5</span> Why Speeds Change</a></li>
+      <li><a href="crowds.html"><span class="num">6</span> How Networks Handle Crowds</a></li>
+      <li><a href="summary.html"><span class="num">7</span> Summary / References</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <h1>The Home Network</h1>
+    <p class="lead">Wi-Fi is only the last few meters of the trip. Behind every <a class="term" href="summary.html#g-ap" data-term="ap">access point</a> is a wired network that carries traffic between the APs, the wired devices and the internet. This page shows how that wired backbone is built in a two-story house, and how the wireless side plugs into it.</p>
+
+    <figure class="interactive" id="network-explorer">
+      <div class="mode-tabs" role="tablist" aria-label="Diagram mode">
+        <button type="button" role="tab" data-mode-tab="explore" aria-controls="panel-explore" aria-selected="true">Explore the parts</button>
+        <button type="button" role="tab" data-mode-tab="trace" aria-controls="panel-trace" aria-selected="false">Trace a connection</button>
+        <button type="button" role="tab" data-mode-tab="unplug" aria-controls="panel-unplug" aria-selected="false">Unplug something</button>
+      </div>
+
+      <div class="diagram">
+  <svg class="net-svg" viewBox="0 0 800 545" font-family="Segoe UI, Arial, sans-serif" role="group" aria-label="Interactive diagram of the house network">
+    <!-- House (not interactive) -->
+    <rect x="0" y="490" width="800" height="10" fill="#dfe8d8"/>
+    <polygon points="60,150 400,35 740,150" fill="#f5f7fa" stroke="#1f2933" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="80" y="150" width="640" height="340" fill="#ffffff" stroke="#1f2933" stroke-width="3"/>
+    <line x1="80" y1="320" x2="720" y2="320" stroke="#1f2933" stroke-width="3"/>
+    <g stroke="#9aa5b1" stroke-width="2">
+      <line x1="260" y1="150" x2="260" y2="320"/>
+      <line x1="540" y1="150" x2="540" y2="320"/>
+      <line x1="200" y1="320" x2="200" y2="490"/>
+      <line x1="500" y1="320" x2="500" y2="490"/>
+    </g>
+    <g font-size="13" font-weight="700" fill="#1f2933">
+      <text x="728" y="240">Floor 2</text>
+      <text x="728" y="410">Floor 1</text>
+    </g>
+    <g font-size="12" fill="#52606d" pointer-events="none">
+      <text x="92" y="312">Office</text>
+      <text x="272" y="312">Hallway</text>
+      <text x="552" y="312">Primary Bedroom</text>
+      <text x="92" y="482">Network closet</text>
+      <text x="212" y="482">Kitchen</text>
+      <text x="512" y="482">Living Room</text>
+    </g>
+    <line x1="140" y1="394" x2="140" y2="402" stroke="#3e4c59" stroke-width="2"/>
+    <line x1="140" y1="424" x2="140" y2="432" stroke="#3e4c59" stroke-width="2"/>
+
+    <g class="assoc-layer"></g>
+
+    <!-- Cables -->
+    <g class="part" data-part="internet" tabindex="0" role="button" aria-label="Internet line">
+      <polyline class="hit" points="8,383 100,383"/>
+      <line x1="68" y1="383" x2="100" y2="383" stroke="#7b8794" stroke-width="3"/>
+      <rect x="8" y="371" width="60" height="24" rx="12" fill="#f5f7fa" stroke="#9aa5b1"/>
+      <text x="38" y="387" font-size="11" text-anchor="middle" fill="#1f2933">Internet</text>
+    </g>
+    <g class="part" data-part="uplink" tabindex="0" role="button" aria-label="Uplink between floors">
+      <polyline class="hit" points="100,443 88,443 88,259 100,259"/>
+      <polyline points="100,443 88,443 88,259 100,259" fill="none" stroke="#7c3aed" stroke-width="3"/>
+    </g>
+    <g class="part" data-part="eth-ground" tabindex="0" role="button" aria-label="Ethernet runs on floor 1">
+      <polyline class="hit" points="180,443 192,443 192,330 712,330 712,454"/>
+      <polyline class="eth" points="180,443 192,443 192,330 712,330 712,454"/>
+    </g>
+    <g class="part" data-part="eth-up" tabindex="0" role="button" aria-label="Ethernet runs on floor 2">
+      <polyline class="hit" points="130,250 130,160 660,160"/>
+      <polyline class="eth" points="130,250 130,160 660,160"/>
+    </g>
+
+    <!-- Equipment -->
+    <g class="part" data-part="modem" tabindex="0" role="button" aria-label="Modem">
+      <rect x="100" y="372" width="80" height="22" rx="3" fill="#ffffff" stroke="#3e4c59" stroke-width="1.5"/>
+      <text x="140" y="387" font-size="11" text-anchor="middle" fill="#1f2933">Modem</text>
+    </g>
+    <g class="part" data-part="router" tabindex="0" role="button" aria-label="Router">
+      <rect x="100" y="402" width="80" height="22" rx="3" fill="#ffffff" stroke="#3e4c59" stroke-width="1.5"/>
+      <text x="140" y="417" font-size="11" text-anchor="middle" fill="#1f2933">Router</text>
+    </g>
+    <g class="part" data-part="main-switch" tabindex="0" role="button" aria-label="Main PoE switch">
+      <rect x="100" y="432" width="80" height="22" rx="3" fill="#3e4c59"/>
+      <text x="140" y="447" font-size="11" text-anchor="middle" fill="#ffffff">PoE switch</text>
+    </g>
+    <g class="part" data-part="upstairs-switch" tabindex="0" role="button" aria-label="Upstairs PoE switch">
+      <rect x="100" y="250" width="70" height="18" rx="3" fill="#3e4c59"/>
+      <text x="135" y="263" font-size="10" text-anchor="middle" fill="#ffffff">PoE switch</text>
+    </g>
+
+    <!-- Wired devices -->
+    <g class="part" data-part="desktop" tabindex="0" role="button" aria-label="Desktop in the office">
+      <polyline class="eth" points="170,259 180,259 180,276 192,276"/>
+      <rect class="device-shape" x="192" y="256" width="46" height="30" rx="2" fill="#52606d"/>
+      <line x1="215" y1="286" x2="215" y2="294" stroke="#52606d" stroke-width="3"/>
+      <line x1="203" y1="295" x2="227" y2="295" stroke="#52606d" stroke-width="3"/>
+      <text x="215" y="248" font-size="10" fill="#52606d" text-anchor="middle">Desktop</text>
+    </g>
+    <g class="part" data-part="wallport" tabindex="0" role="button" aria-label="Wall port">
+      <polyline class="eth" points="708,459 690,459 690,428"/>
+      <rect x="707" y="454" width="10" height="10" fill="#ffffff" stroke="#1f2933" stroke-width="1.5"/>
+      <text x="700" y="480" font-size="10" fill="#52606d" text-anchor="end">Wall port</text>
+    </g>
+    <g class="part" data-part="tv" tabindex="0" role="button" aria-label="TV">
+      <rect class="device-shape" x="646" y="396" width="58" height="32" rx="2" fill="#3e4c59"/>
+      <text x="675" y="416" font-size="11" fill="#ffffff" text-anchor="middle">TV</text>
+    </g>
+
+    <!-- Wireless devices -->
+    <g class="part" data-part="kitchen-laptop" tabindex="0" role="button" aria-label="Laptop in the kitchen">
+      <rect class="device-shape wireless" x="330" y="428" width="36" height="24" rx="2"/>
+      <rect class="device-base" x="324" y="452" width="48" height="4" rx="1"/>
+    </g>
+    <g class="part" data-part="living-phone" tabindex="0" role="button" aria-label="Phone in the living room">
+      <rect class="device-shape wireless" x="585" y="430" width="14" height="24" rx="3"/>
+    </g>
+    <g class="part" data-part="hallway-phone" tabindex="0" role="button" aria-label="Phone in the upstairs hallway">
+      <rect class="device-shape wireless" x="430" y="262" width="14" height="24" rx="3"/>
+    </g>
+    <g class="part" data-part="bedroom-laptop" tabindex="0" role="button" aria-label="Laptop in the primary bedroom">
+      <rect class="device-shape wireless" x="600" y="264" width="36" height="24" rx="2"/>
+      <rect class="device-base" x="594" y="288" width="48" height="4" rx="1"/>
+    </g>
+
+    <!-- Access points -->
+    <g class="part" data-part="ap1" tabindex="0" role="button" aria-label="Access point 1">
+      <rect class="hit-area" x="566" y="324" width="88" height="62"/>
+      <path class="wifi-arc" d="M592 342 A18 18 0 0 0 628 342"/><path class="wifi-arc" d="M580 342 A30 30 0 0 0 640 342"/><path class="wifi-arc" d="M568 342 A42 42 0 0 0 652 342"/>
+      <rect class="ap-body" x="588" y="324" width="44" height="14" rx="7"/>
+      <text class="ap-label" x="610" y="334.5">AP1</text>
+    </g>
+    <g class="part" data-part="ap2" tabindex="0" role="button" aria-label="Access point 2">
+      <rect class="hit-area" x="306" y="324" width="88" height="62"/>
+      <path class="wifi-arc" d="M332 342 A18 18 0 0 0 368 342"/><path class="wifi-arc" d="M320 342 A30 30 0 0 0 380 342"/><path class="wifi-arc" d="M308 342 A42 42 0 0 0 392 342"/>
+      <rect class="ap-body" x="328" y="324" width="44" height="14" rx="7"/>
+      <text class="ap-label" x="350" y="334.5">AP2</text>
+    </g>
+    <g class="part" data-part="ap3" tabindex="0" role="button" aria-label="Access point 3">
+      <rect class="hit-area" x="356" y="154" width="88" height="62"/>
+      <path class="wifi-arc" d="M382 172 A18 18 0 0 0 418 172"/><path class="wifi-arc" d="M370 172 A30 30 0 0 0 430 172"/><path class="wifi-arc" d="M358 172 A42 42 0 0 0 442 172"/>
+      <rect class="ap-body" x="378" y="154" width="44" height="14" rx="7"/>
+      <text class="ap-label" x="400" y="164.5">AP3</text>
+    </g>
+    <g class="part" data-part="ap4" tabindex="0" role="button" aria-label="Access point 4">
+      <rect class="hit-area" x="616" y="154" width="88" height="62"/>
+      <path class="wifi-arc" d="M642 172 A18 18 0 0 0 678 172"/><path class="wifi-arc" d="M630 172 A30 30 0 0 0 690 172"/><path class="wifi-arc" d="M618 172 A42 42 0 0 0 702 172"/>
+      <rect class="ap-body" x="638" y="154" width="44" height="14" rx="7"/>
+      <text class="ap-label" x="660" y="164.5">AP4</text>
+    </g>
+
+    <g class="trace-layer"></g>
+    <g class="mark-layer"></g>
+
+    <!-- Legend -->
+    <g font-size="12" fill="#1f2933" pointer-events="none">
+      <rect x="20" y="517" width="30" height="12" rx="6" fill="#1f6feb"/>
+      <text x="58" y="527">Access point</text>
+      <line x1="160" y1="523" x2="200" y2="523" stroke="#e8590c" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <text x="208" y="527">Ethernet run (PoE to APs)</text>
+      <line x1="380" y1="523" x2="420" y2="523" stroke="#7c3aed" stroke-width="3"/>
+      <text x="428" y="527">Uplink between floors</text>
+      <path d="M572 519 A10 10 0 0 0 592 519" fill="none" stroke="#1f6feb" stroke-opacity="0.6" stroke-width="2"/>
+      <text x="600" y="527">Wi-Fi signal</text>
+      <line x1="690" y1="523" x2="715" y2="523" stroke="#7b8794" stroke-width="3"/>
+      <text x="722" y="527">ISP line</text>
+    </g>
+  </svg>
+      </div>
+
+      <div class="panel" id="panel-explore" role="tabpanel" data-panel="explore">
+        <p class="panel-hint">Click any part of the diagram (a cable, a switch, an access point or a device) to see what it does.</p>
+        <div class="part-info" aria-live="polite"></div>
+      </div>
+
+      <div class="panel" id="panel-trace" role="tabpanel" data-panel="trace" hidden>
+        <p class="panel-hint">Pick a device and send some data to the internet, or click a device in the diagram.</p>
+        <div class="controls">
+          <label for="trace-device">Device</label>
+          <select id="trace-device">
+            <option value="bedroom-laptop">Laptop, primary bedroom</option>
+            <option value="hallway-phone">Phone, upstairs hallway</option>
+            <option value="desktop">Desktop, office</option>
+            <option value="kitchen-laptop">Laptop, kitchen</option>
+            <option value="living-phone">Phone, living room</option>
+            <option value="tv">TV, living room</option>
+          </select>
+          <button type="button" class="btn" id="trace-go">Send data</button>
+        </div>
+        <ol class="hops"></ol>
+        <p class="trace-status" aria-live="polite"></p>
+      </div>
+
+      <div class="panel" id="panel-unplug" role="tabpanel" data-panel="unplug" hidden>
+        <p class="panel-hint">Unplug a cable or switch off an access point, then see which devices can still reach the internet. You can also click those parts in the diagram. A wireless device whose AP goes off moves to the next-best AP it can hear.</p>
+        <div class="controls toggles">
+          <button type="button" class="toggle" data-toggle="internet" aria-pressed="false">Internet line</button>
+          <button type="button" class="toggle" data-toggle="uplink" aria-pressed="false">Uplink</button>
+          <button type="button" class="toggle" data-toggle="ap1" aria-pressed="false">AP1</button>
+          <button type="button" class="toggle" data-toggle="ap2" aria-pressed="false">AP2</button>
+          <button type="button" class="toggle" data-toggle="ap3" aria-pressed="false">AP3</button>
+          <button type="button" class="toggle" data-toggle="ap4" aria-pressed="false">AP4</button>
+          <button type="button" class="btn-reset" data-reset>Reset</button>
+        </div>
+        <p class="unplug-summary" aria-live="polite"></p>
+        <ul class="device-status"></ul>
+      </div>
+
+      <noscript><p class="panel-hint">Turn on JavaScript to explore this diagram interactively.</p></noscript>
+      <figcaption>Figure 1. Interactive cutaway of the example house. Orange dashed lines are Ethernet runs, the purple line is the uplink between floors, and blue arcs are Wi-Fi.</figcaption>
+    </figure>
+
+    <h2>What each part does</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Component</th><th scope="col">Where it is</th><th scope="col">What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Modem</th><td>Network closet</td><td>Converts the internet provider's signal (cable, fiber or DSL) into Ethernet. It is the house's single link to the internet.</td></tr>
+          <tr><th scope="row">Router</th><td>Network closet</td><td>The gateway between the home network and the internet. It hands out IP addresses to devices (DHCP), lets every device share one public IP address (NAT) and acts as a firewall.</td></tr>
+          <tr><th scope="row">Main PoE switch</th><td>Network closet</td><td>The center of the wired network. Every cable in the house ends here, directly or through the upstairs switch. It also powers the ground-floor APs.</td></tr>
+          <tr><th scope="row">Upstairs PoE switch</th><td>Office</td><td>Extends the wired network to the second floor, so only one cable has to run between floors. It powers the upstairs APs.</td></tr>
+          <tr><th scope="row">Uplink</th><td>Inside the walls, between floors</td><td>The single Ethernet link between the two switches. All upstairs traffic shares it.</td></tr>
+          <tr><th scope="row">Ethernet runs</th><td>Walls and ceilings</td><td>Cables (typically Cat6) from a switch to each AP or wall port. Each run can be up to 100 m (328 ft) long.</td></tr>
+          <tr><th scope="row">Access points (AP1&ndash;AP4)</th><td>Ceilings, two per floor</td><td>Translate between wired Ethernet and Wi-Fi radio. All four broadcast the same network name (<a class="term" href="summary.html#g-ssid" data-term="ssid">SSID</a>), so the house looks like one network to your devices.</td></tr>
+          <tr><th scope="row">Wall ports</th><td>Living room, bedroom 3</td><td>Ethernet jacks wired back to a switch, for devices that stay in one place, like a TV or a game console. The office desktop plugs straight into the upstairs switch instead.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Power over Ethernet (PoE)</h2>
+    <p>Access points work best high on the ceiling, where there is usually no power outlet. <a class="term" href="summary.html#g-poe" data-term="poe">Power over Ethernet</a> solves this: the switch sends electrical power down the same Ethernet cable that carries the data, so each AP needs only one cable.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Standard</th><th scope="col">Common name</th><th scope="col">Power from the switch port</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">IEEE 802.3af</th><td>PoE</td><td>Up to 15.4 W</td></tr>
+          <tr><th scope="row">IEEE 802.3at</th><td>PoE+</td><td>Up to 30 W</td></tr>
+          <tr><th scope="row">IEEE 802.3bt</th><td>PoE++ (Types 3 and 4)</td><td>Up to 60 W or 90 W</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Newer Wi-Fi 6, 6E and 7 access points often need PoE+ or more, so the switch has to match the APs it powers.</p>
+
+    <h2>How the wired and wireless sides connect</h2>
+    <p>Follow the data when someone on a video call in the primary bedroom sends a frame of video:</p>
+    <ol class="path">
+      <li>The laptop sends it to <strong>AP4</strong> on the bedroom ceiling. <span class="link-type wifi">Wi-Fi</span></li>
+      <li>AP4 passes it down its Ethernet run to the <strong>upstairs PoE switch</strong>. <span class="link-type ethernet">Ethernet</span></li>
+      <li>The upstairs switch sends it down the <strong><a class="term" href="summary.html#g-uplink" data-term="uplink">uplink</a></strong> to the main switch in the network closet. <span class="link-type uplink">Uplink</span></li>
+      <li>The <strong>main switch</strong> forwards it to the <strong>router</strong>. <span class="link-type ethernet">Ethernet</span></li>
+      <li>The router sends it through the <strong>modem</strong> and out to the internet. The reply comes back along the same path in reverse.</li>
+    </ol>
+    <div class="callout">
+      <p class="callout-title">Key idea</p>
+      <p>Only the first hop is wireless. Everything after the access point is wired, so the quality of the wired backbone matters just as much as the Wi-Fi.</p>
+    </div>
+
+    <h2>Why several wired APs instead of one router?</h2>
+    <p>Many homes use a single Wi-Fi router in one corner. Its signal has to pass through walls and a floor to reach the far rooms, and devices there end up with a weak, slow connection. Putting several APs close to where people actually are, and wiring each one back to a switch, gives every room a strong signal and gives every AP a full-speed wired connection.</p>
+    <p>Mesh Wi-Fi systems use the same idea, but their units usually talk to each other over Wi-Fi instead of Ethernet. They are easier to install, but the wireless links between units use up some of the available <a class="term" href="summary.html#g-airtime" data-term="airtime">airtime</a>.</p>
+
+    <h2>Floor plans</h2>
+    <p>The same house seen from above, showing where each AP sits and roughly how far its signal reaches. The purple dot marks where the uplink cable passes between floors.</p>
+    <figure class="interactive" id="ap-details">
+      <p class="panel-hint js-only">Hover over, tap or tab to an access point to see its channels, bands, connected devices and uplink.</p>
+      <div class="diagram">
+        <svg class="plan-svg-static" viewBox="0 0 800 860" font-family="Segoe UI, Arial, sans-serif" role="group" aria-label="Floor plans of both floors. Each access point can be selected to show its details.">
+          <defs>
+            <clipPath id="apd-floor"><rect x="20" y="40" width="760" height="340"/></clipPath>
+          </defs>
+          <rect width="800" height="860" fill="#ffffff"/>
+
+          <!-- ===== Floor 1 ===== -->
+          <g>
+            <text x="20" y="26" font-size="15" font-weight="700" fill="#1f2933">Floor 1 (ground floor)</text>
+            <g clip-path="url(#apd-floor)" fill="#1f6feb" fill-opacity="0.08" stroke="#1f6feb" stroke-opacity="0.35" stroke-dasharray="4 4">
+              <circle cx="640" cy="200" r="200"/>
+              <circle cx="180" cy="130" r="190"/>
+            </g>
+            <g fill="none" stroke="#3e4c59" stroke-width="2">
+              <rect x="20" y="40" width="280" height="180"/>
+              <rect x="300" y="40" width="200" height="180"/>
+              <rect x="500" y="40" width="280" height="340"/>
+              <rect x="20" y="220" width="110" height="160"/>
+              <rect x="130" y="220" width="270" height="160"/>
+              <rect x="400" y="220" width="100" height="160"/>
+            </g>
+            <g stroke="#cbd2d9" stroke-width="1.5">
+              <line x1="400" y1="260" x2="500" y2="260"/><line x1="400" y1="276" x2="500" y2="276"/>
+              <line x1="400" y1="292" x2="500" y2="292"/><line x1="400" y1="308" x2="500" y2="308"/>
+              <line x1="400" y1="324" x2="500" y2="324"/><line x1="400" y1="340" x2="500" y2="340"/>
+              <line x1="400" y1="356" x2="500" y2="356"/>
+            </g>
+            <rect x="20" y="40" width="760" height="340" fill="none" stroke="#1f2933" stroke-width="4"/>
+            <line x1="240" y1="380" x2="300" y2="380" stroke="#ffffff" stroke-width="6"/>
+            <path d="M240 380 A60 60 0 0 1 300 320" fill="none" stroke="#9aa5b1" stroke-width="1.5"/>
+
+            <g font-size="14" fill="#52606d" text-anchor="middle">
+              <text x="100" y="65">Kitchen</text>
+              <text x="400" y="65">Dining</text>
+              <text x="640" y="65">Living Room</text>
+              <text x="75" y="245" font-size="12">Network</text>
+              <text x="75" y="260" font-size="12">closet</text>
+              <text x="265" y="275">Entry</text>
+              <text x="450" y="374" font-size="12">Stairs</text>
+              <text x="310" y="372" font-size="11" text-anchor="start" fill="#7b8794">Front door</text>
+              <text x="760" y="325" font-size="11" text-anchor="end">TV wall port</text>
+            </g>
+
+            <g fill="none" stroke="#e8590c" stroke-width="2" stroke-dasharray="7 5">
+              <polyline points="115,290 140,290 140,235 640,235 640,200"/>
+              <polyline points="180,235 180,130"/>
+              <polyline points="640,235 640,300 766,300"/>
+            </g>
+            <polyline points="75,314 75,345 104,345" fill="none" stroke="#7c3aed" stroke-width="3"/>
+            <circle cx="110" cy="345" r="6" fill="#7c3aed"/>
+
+            <rect x="35" y="280" width="80" height="34" rx="3" fill="#3e4c59"/>
+            <text x="75" y="294" font-size="10" fill="#ffffff" text-anchor="middle">Router +</text>
+            <text x="75" y="307" font-size="10" fill="#ffffff" text-anchor="middle">PoE switch</text>
+            <rect x="766" y="295" width="10" height="10" fill="#ffffff" stroke="#1f2933" stroke-width="1.5"/>
+
+            <g font-size="11" font-weight="700" text-anchor="middle">
+              <g class="ap-hotspot" data-ap="ap1" tabindex="0" role="button" aria-label="AP1 details"><circle class="ap-hit" cx="640" cy="200" r="24"/><circle cx="640" cy="200" r="15" fill="#1f6feb"/><text x="640" y="204" fill="#ffffff">AP1</text></g>
+              <g class="ap-hotspot" data-ap="ap2" tabindex="0" role="button" aria-label="AP2 details"><circle class="ap-hit" cx="180" cy="130" r="24"/><circle cx="180" cy="130" r="15" fill="#1f6feb"/><text x="180" y="134" fill="#ffffff">AP2</text></g>
+            </g>
+          </g>
+
+          <!-- ===== Floor 2 ===== -->
+          <g transform="translate(0,400)">
+            <text x="20" y="26" font-size="15" font-weight="700" fill="#1f2933">Floor 2 (upstairs)</text>
+            <g clip-path="url(#apd-floor)" fill="#1f6feb" fill-opacity="0.08" stroke="#1f6feb" stroke-opacity="0.35" stroke-dasharray="4 4">
+              <circle cx="300" cy="225" r="190"/>
+              <circle cx="640" cy="200" r="190"/>
+            </g>
+            <g fill="none" stroke="#3e4c59" stroke-width="2">
+              <rect x="20" y="40" width="240" height="160"/>
+              <rect x="260" y="40" width="140" height="160"/>
+              <rect x="400" y="40" width="100" height="160"/>
+              <rect x="500" y="40" width="280" height="340"/>
+              <rect x="20" y="250" width="240" height="130"/>
+              <rect x="260" y="250" width="140" height="130"/>
+              <rect x="400" y="250" width="100" height="130"/>
+            </g>
+            <g stroke="#cbd2d9" stroke-width="1.5">
+              <line x1="400" y1="290" x2="500" y2="290"/><line x1="400" y1="306" x2="500" y2="306"/>
+              <line x1="400" y1="322" x2="500" y2="322"/><line x1="400" y1="338" x2="500" y2="338"/>
+              <line x1="400" y1="354" x2="500" y2="354"/>
+            </g>
+            <rect x="20" y="40" width="760" height="340" fill="none" stroke="#1f2933" stroke-width="4"/>
+
+            <g font-size="14" fill="#52606d" text-anchor="middle">
+              <text x="140" y="65">Bedroom 2</text>
+              <text x="330" y="65">Bath</text>
+              <text x="450" y="65">Laundry</text>
+              <text x="640" y="65">Primary Bedroom</text>
+              <text x="140" y="275">Office</text>
+              <text x="330" y="275">Bedroom 3</text>
+              <text x="450" y="374" font-size="12">Stairs</text>
+              <text x="440" y="218" font-size="11" fill="#7b8794">Hallway</text>
+              <text x="374" y="368" font-size="11" text-anchor="end">Wall port</text>
+            </g>
+
+            <g fill="none" stroke="#e8590c" stroke-width="2" stroke-dasharray="7 5">
+              <polyline points="110,310 215,310 215,225 640,225 640,200"/>
+              <polyline points="385,225 385,370"/>
+            </g>
+            <polyline points="75,320 75,345 104,345" fill="none" stroke="#7c3aed" stroke-width="3"/>
+            <circle cx="110" cy="345" r="6" fill="#7c3aed"/>
+
+            <rect x="40" y="300" width="70" height="20" rx="3" fill="#3e4c59"/>
+            <text x="75" y="314" font-size="10" fill="#ffffff" text-anchor="middle">PoE switch</text>
+            <rect x="380" y="370" width="10" height="10" fill="#ffffff" stroke="#1f2933" stroke-width="1.5"/>
+
+            <g font-size="11" font-weight="700" text-anchor="middle">
+              <g class="ap-hotspot" data-ap="ap3" tabindex="0" role="button" aria-label="AP3 details"><circle class="ap-hit" cx="300" cy="225" r="24"/><circle cx="300" cy="225" r="15" fill="#1f6feb"/><text x="300" y="229" fill="#ffffff">AP3</text></g>
+              <g class="ap-hotspot" data-ap="ap4" tabindex="0" role="button" aria-label="AP4 details"><circle class="ap-hit" cx="640" cy="200" r="24"/><circle cx="640" cy="200" r="15" fill="#1f6feb"/><text x="640" y="204" fill="#ffffff">AP4</text></g>
+            </g>
+          </g>
+
+          <!-- Legend -->
+          <g font-size="12" fill="#1f2933">
+            <circle cx="30" cy="811" r="9" fill="#1f6feb"/>
+            <text x="46" y="815">Access point</text>
+            <circle cx="160" cy="811" r="10" fill="#1f6feb" fill-opacity="0.08" stroke="#1f6feb" stroke-opacity="0.5" stroke-dasharray="3 3"/>
+            <text x="178" y="815">Approx. coverage</text>
+            <line x1="300" y1="811" x2="340" y2="811" stroke="#e8590c" stroke-width="2" stroke-dasharray="7 5"/>
+            <text x="348" y="815">Ethernet run (PoE)</text>
+            <line x1="480" y1="811" x2="504" y2="811" stroke="#7c3aed" stroke-width="3"/>
+            <circle cx="510" cy="811" r="6" fill="#7c3aed"/>
+            <text x="524" y="815">Uplink riser between floors</text>
+            <rect x="25" y="836" width="10" height="10" fill="#ffffff" stroke="#1f2933" stroke-width="1.5"/>
+            <text x="46" y="845">Wall port</text>
+            <rect x="145" y="833" width="28" height="16" rx="3" fill="#3e4c59"/>
+            <text x="181" y="845">Router / switch</text>
+            <text x="780" y="845" text-anchor="end" fill="#7b8794" font-style="italic">Not to scale</text>
+          </g>
+        </svg>
+        <div class="ap-tip" hidden></div>
+      </div>
+      <figcaption>Figure 2. Floor plans for both floors, with details for each access point. Not to scale.</figcaption>
+    </figure>
+
+    <h2>From a house to a large building</h2>
+    <p>An office building or campus uses the same building blocks, just many more of them:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">In this house</th><th scope="col">In a large building</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Network closet with the router and main switch</td><td>A main equipment room with core switches, routers and firewalls</td></tr>
+          <tr><td>One switch upstairs</td><td>A wiring closet with one or more switches on every floor</td></tr>
+          <tr><td>One copper uplink between floors (typically 1 Gbps)</td><td>Fiber uplinks from each floor to the core, often 10 Gbps or faster</td></tr>
+          <tr><td>Four APs</td><td>Hundreds or thousands of APs, managed centrally by a controller</td></tr>
+          <tr><td>A family and occasional guests</td><td>Hundreds of people per floor</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="prev" href="index.html">&larr; Home</a>
+      <a class="next" href="picking-an-ap.html">How a Device Picks an AP &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS 582 Final Project</p>
+  </footer>
+  <script src="js/network-explorer.js" defer></script>
+  <script src="js/ap-info.js" defer></script>
+  <script src="js/glossary.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summary / References | How a Home Wireless Network Works</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="site-title" href="index.html">How a Home Wireless Network Works</a>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html"><span class="num">1</span> Home</a></li>
+      <li><a href="building-network.html"><span class="num">2</span> The Home Network</a></li>
+      <li><a href="picking-an-ap.html"><span class="num">3</span> How a Device Picks an AP</a></li>
+      <li><a href="roaming.html"><span class="num">4</span> Roaming Between APs</a></li>
+      <li><a href="speeds.html"><span class="num">5</span> Why Speeds Change</a></li>
+      <li><a href="crowds.html"><span class="num">6</span> How Networks Handle Crowds</a></li>
+      <li><a href="summary.html" aria-current="page"><span class="num">7</span> Summary / References</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <h1>Summary, Glossary and References</h1>
+    <p class="lead">The answers to the three guiding questions, a glossary of the key terms, and the sources used throughout the site.</p>
+
+    <h2>1. How is the network built?</h2>
+    <ul>
+      <li>Wi-Fi is only the first hop. Behind every <a class="term" href="#g-ap" data-term="ap">access point</a> is a <strong>wired backbone</strong>: modem, router, a main switch, and in a multi-floor house a second switch connected by a single <strong><a class="term" href="#g-uplink" data-term="uplink">uplink</a></strong>.</li>
+      <li><strong>Ethernet runs</strong> connect each AP to a switch, and <strong><a class="term" href="#g-poe" data-term="poe">Power over Ethernet</a></strong> powers the AP through the same cable.</li>
+      <li>Several wired APs placed close to people beat one powerful router in a corner, because every room gets a strong signal and every AP gets a full-speed wired connection.</li>
+      <li>A large building uses the same pieces at a bigger scale: core switches, a wiring closet on every floor, fiber uplinks and hundreds of APs.</li>
+    </ul>
+
+    <h2>2. Why did my device connect to <em>that</em> access point?</h2>
+    <ul>
+      <li>Your device hears every nearby AP and measures each one's <strong>signal strength (<a class="term" href="#g-rssi" data-term="rssi">RSSI</a>, in <a class="term" href="#g-dbm" data-term="dbm">dBm</a>)</strong>. Distance, walls and floors all weaken it.</li>
+      <li>By default it joins the <strong>strongest signal</strong>, often with a preference for the faster 5 or 6 GHz <a class="term" href="#g-band" data-term="band">bands</a>. The device decides, not the network.</li>
+      <li>Once connected, it stays until the signal drops below its <strong>roam trigger</strong> (for example -70 dBm on an iPhone). Devices that hang on too long are <strong><a class="term" href="#g-sticky-client" data-term="sticky-client">sticky clients</a></strong>.</li>
+      <li>Networks can guide the choice with <strong>802.11k</strong> (neighbor lists), <strong>802.11v</strong> (move suggestions), <strong>802.11r</strong> (fast handoffs), <strong><a class="term" href="#g-band-steering" data-term="band-steering">band steering</a></strong> and <strong><a class="term" href="#g-load-balancing" data-term="load-balancing">load balancing</a></strong>.</li>
+    </ul>
+
+    <h2>3. Why does my speed change?</h2>
+    <ul>
+      <li><strong>Weaker signal</strong> means a slower data rate for that device.</li>
+      <li>Devices on an AP <strong>share its <a class="term" href="#g-airtime" data-term="airtime">airtime</a></strong>, so more active devices means a smaller share each; slow devices use up more than their share.</li>
+      <li>Nearby APs on the <strong>same <a class="term" href="#g-channel" data-term="channel">channel</a></strong> must take turns too.</li>
+      <li>No device can go faster than the <strong>wired uplink</strong> or the <strong>internet plan</strong> behind it.</li>
+      <li><strong>Wired devices</strong> avoid all of the above, and free up airtime for everyone else.</li>
+    </ul>
+
+    <h2>Unmanaged vs. managed networks</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Unmanaged</th><th scope="col">Managed (controller or AP management app)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">AP selection</th><td>Every device picks the strongest signal on its own</td><td>Band steering and load balancing guide devices to less busy APs and faster bands</td></tr>
+          <tr><th scope="row">Roaming</th><td>Devices roam late; sticky clients are common</td><td>802.11k, 802.11v and 802.11r make <a class="term" href="#g-roaming" data-term="roaming">roaming</a> earlier and faster</td></tr>
+          <tr><th scope="row">Channels and power</th><td>Set by hand or left on defaults; neighbors may collide</td><td>Chosen and adjusted automatically to avoid overlap</td></tr>
+          <tr><th scope="row">Crowds</th><td>One AP overloads while others sit idle</td><td>Load is spread across nearby APs</td></tr>
+          <tr><th scope="row">User speed</th><td>Uneven; the busiest AP is slow for everyone on it</td><td>More even; the network's full capacity gets used</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="glossary" id="glossary">
+      <h2>Glossary</h2>
+      <p>Terms with a dotted underline elsewhere on the site link here. Hover over or tap them to see the definition in place.</p>
+      <dl>
+        <dt id="g-ap">Access point (AP)</dt>
+        <dd>A device that turns a wired Ethernet connection into Wi-Fi so wireless devices can join the network. The example house has four.</dd>
+        <dt id="g-airtime">Airtime</dt>
+        <dd>The share of time a device gets to transmit on a channel. Devices on the same channel take turns, so airtime is shared.</dd>
+        <dt id="g-band">Band</dt>
+        <dd>A range of radio frequencies Wi-Fi can use: 2.4 GHz, 5 GHz or 6 GHz. Lower bands reach farther; higher bands are faster and less crowded.</dd>
+        <dt id="g-band-steering">Band steering</dt>
+        <dd>Nudging devices that support 5 or 6 GHz to use those faster bands instead of 2.4 GHz.</dd>
+        <dt id="g-channel">Channel</dt>
+        <dd>A slice of a band that one access point transmits on. Nearby access points on the same channel have to take turns.</dd>
+        <dt id="g-co-channel">Co-channel interference</dt>
+        <dd>The slowdown when nearby access points use the same channel and must share airtime, even if they belong to different networks.</dd>
+        <dt id="g-dbm">dBm</dt>
+        <dd>Decibels relative to one milliwatt, the unit used for signal strength. Wi-Fi values are negative: closer to zero is stronger, and every 10 dB is a factor of 10.</dd>
+        <dt id="g-load-balancing">Load balancing</dt>
+        <dd>Spreading devices across several access points so that no single access point is overloaded.</dd>
+        <dt id="g-mcs">MCS (modulation and coding scheme)</dt>
+        <dd>How densely data is packed into the radio signal and how much error correction is added. A strong signal allows a high MCS and a fast data rate; a weak signal forces a low one.</dd>
+        <dt id="g-poe">PoE (Power over Ethernet)</dt>
+        <dd>Sending electrical power over the same Ethernet cable that carries data, so an access point needs only one cable.</dd>
+        <dt id="g-roaming">Roaming</dt>
+        <dd>A device moving its connection from one access point to another on the same network, for example while walking through the house.</dd>
+        <dt id="g-rssi">RSSI</dt>
+        <dd>Received signal strength indicator: a device's measurement of how strong an access point's signal is when it arrives, usually given in dBm.</dd>
+        <dt id="g-ssid">SSID</dt>
+        <dd>Service set identifier: the network name that access points broadcast. All four access points in the house share one SSID.</dd>
+        <dt id="g-sticky-client">Sticky client</dt>
+        <dd>A device that stays connected to a distant access point even though a much closer one is available.</dd>
+        <dt id="g-uplink">Uplink</dt>
+        <dd>The wired connection from a switch or access point toward the center of the network. In the house, it is the single cable between the upstairs switch and the main switch.</dd>
+      </dl>
+    </section>
+
+    <h2>Try the interactive features</h2>
+    <ul>
+      <li><a href="building-network.html">The Home Network</a>: explore each part, trace a connection, unplug cables and APs, and see each AP's details on the floor plans.</li>
+      <li><a href="picking-an-ap.html">How a Device Picks an AP</a>: move a phone around the house and watch the signal change.</li>
+      <li><a href="speeds.html">Why Speeds Change</a>: share one AP between more and more devices.</li>
+      <li><a href="crowds.html">How Networks Handle Crowds</a>: switch load balancing and band steering on and off.</li>
+    </ul>
+
+    <h2>References</h2>
+    <ol class="references">
+      <li>IEEE, <cite>IEEE Std 802.11-2020: Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications</cite>, 2021. Includes the 802.11k, 802.11r and 802.11v amendments; since superseded by IEEE Std 802.11-2024. <a href="https://standards.ieee.org/ieee/802.11/7028/">standards.ieee.org/ieee/802.11/7028</a></li>
+      <li>Ethernet Alliance, <cite>Overview of 802.3bt: Power over Ethernet Standard</cite>, 2019. <a href="https://ethernetalliance.org/wp-content/uploads/2019/12/WP_EA_Overview8023bt_V2p1_FINAL.pdf">ethernetalliance.org</a></li>
+      <li>Apple, <cite>Wi-Fi roaming support in Apple devices</cite>, Apple Platform Deployment. <a href="https://support.apple.com/guide/deployment/dep98f116c0f/web">support.apple.com</a></li>
+      <li>Cisco, <cite>Why the 802.11k and Neighbor Report are Important?</cite>, Cisco Blogs, 2015. <a href="https://blogs.cisco.com/networking/why-the-802-11k-and-neighbor-report-are-important">blogs.cisco.com</a></li>
+      <li>Cisco, <cite>What is 802.11r? Why is this Important?</cite>, Cisco Blogs. <a href="https://blogs.cisco.com/networking/what-is-802-11r-why-is-this-important">blogs.cisco.com</a></li>
+      <li>Cisco, <cite>Load Balancing and Band Select on the Cisco Wireless LAN Controller</cite>, Cisco Community. <a href="https://community.cisco.com/t5/wireless-mobility-knowledge-base/load-balancing-and-band-select-on-the-cisco-wireless-lan/ta-p/3128513">community.cisco.com</a></li>
+      <li>HPE Aruba Networking, <cite>Wi-Fi 6E Design and Deployment</cite>, technical documentation. <a href="https://arubanetworking.hpe.com/techdocs/aos/wifi-design-deploy/generations/wifi6e/">arubanetworking.hpe.com</a></li>
+      <li>Wi-Fi Alliance, <cite>Wi-Fi 6E Highlights</cite>. <a href="https://www.wi-fi.org/system/files/Wi-Fi6EHighlights.pdf">wi-fi.org</a></li>
+    </ol>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="prev" href="crowds.html">&larr; How Networks Handle Crowds</a>
+      <span></span>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS 582 Final Project</p>
+  </footer>
+  <script src="js/glossary.js" defer></script>
+</body>
+</html>

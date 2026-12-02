@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Networks Handle Crowds | How a Home Wireless Network Works</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="site-title" href="index.html">How a Home Wireless Network Works</a>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html"><span class="num">1</span> Home</a></li>
+      <li><a href="building-network.html"><span class="num">2</span> The Home Network</a></li>
+      <li><a href="picking-an-ap.html"><span class="num">3</span> How a Device Picks an AP</a></li>
+      <li><a href="roaming.html"><span class="num">4</span> Roaming Between APs</a></li>
+      <li><a href="speeds.html"><span class="num">5</span> Why Speeds Change</a></li>
+      <li><a href="crowds.html" aria-current="page"><span class="num">6</span> How Networks Handle Crowds</a></li>
+      <li><a href="summary.html"><span class="num">7</span> Summary / References</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <h1>How Networks Handle Crowds</h1>
+    <p class="lead">A party fills the living room with guests, each with a phone or two. With no management, nearly all of them connect to AP1, while AP2 and AP4 sit almost idle. Managed networks have tools to spread that load out.</p>
+
+    <h2>The problem: everyone picks the same AP</h2>
+    <p>Each device follows the default rule from <a href="picking-an-ap.html">How a Device Picks an AP</a>: join the strongest signal. In a crowded living room, the strongest signal for almost everyone is AP1, so AP1's <a class="term" href="summary.html#g-airtime" data-term="airtime">airtime</a> is split many ways. Older and cheaper devices often land on the slow 2.4 GHz <a class="term" href="summary.html#g-band" data-term="band">band</a> too, which drags everyone on it down. Meanwhile AP2 in the kitchen and AP4 upstairs, both within reach, have capacity to spare.</p>
+
+    <figure class="interactive" id="crowd-balancer">
+      <div class="controls segmented" role="group" aria-label="Network management">
+        <button type="button" class="toggle-btn" data-crowd-mode="unmanaged" aria-pressed="true">Unmanaged: strongest signal wins</button>
+        <button type="button" class="toggle-btn" data-crowd-mode="managed" aria-pressed="false">Managed: load balancing + band steering</button>
+      </div>
+      <p class="swipe-hint">Swipe sideways on the diagram to see all three access points.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 800 300" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Devices at a party spread across three access points: AP2 in the kitchen, AP1 in the living room and AP4 upstairs. Switch between unmanaged and managed to see the devices move.">
+          <g fill="none" stroke="#1f6feb" stroke-opacity="0.45" stroke-width="2">
+            <path d="M132 68 A18 18 0 0 0 168 68"/><path d="M120 68 A30 30 0 0 0 180 68"/>
+            <path d="M382 68 A18 18 0 0 0 418 68"/><path d="M370 68 A30 30 0 0 0 430 68"/>
+            <path d="M632 68 A18 18 0 0 0 668 68"/><path d="M620 68 A30 30 0 0 0 680 68"/>
+          </g>
+          <g font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">
+            <circle cx="150" cy="50" r="18" fill="#1f6feb"/><text x="150" y="54">AP2</text>
+            <circle cx="400" cy="50" r="18" fill="#1f6feb"/><text x="400" y="54">AP1</text>
+            <circle cx="650" cy="50" r="18" fill="#1f6feb"/><text x="650" y="54">AP4</text>
+          </g>
+          <g font-size="13" fill="#52606d" text-anchor="middle">
+            <text x="150" y="118">Kitchen (next door)</text>
+            <text x="400" y="118">Living room (the party)</text>
+            <text x="650" y="118">Upstairs (above the party)</text>
+          </g>
+          <g class="crowd-layer"></g>
+          <g font-size="12" fill="#1f2933">
+            <rect x="20" y="274" width="12" height="20" rx="3" fill="#ffffff" stroke="#1f6feb" stroke-width="2"/>
+            <text x="40" y="289">Device on 5 GHz</text>
+            <rect x="160" y="274" width="12" height="20" rx="3" fill="#ffffff" stroke="#d4a72c" stroke-width="2.5"/>
+            <text x="180" y="289">Device on 2.4 GHz</text>
+            <text x="780" y="289" text-anchor="end" fill="#7b8794" font-style="italic">Illustrative numbers</text>
+          </g>
+        </svg>
+      </div>
+      <div class="ap-cards">
+        <div class="ap-card" data-ap-card="ap2"><p class="ap-name">AP2 &middot; Kitchen</p><p class="ap-count"></p><div class="load"><span class="load-fill"></span></div><p class="ap-speeds"></p></div>
+        <div class="ap-card" data-ap-card="ap1"><p class="ap-name">AP1 &middot; Living room</p><p class="ap-count"></p><div class="load"><span class="load-fill"></span></div><p class="ap-speeds"></p></div>
+        <div class="ap-card" data-ap-card="ap4"><p class="ap-name">AP4 &middot; Upstairs</p><p class="ap-count"></p><div class="load"><span class="load-fill"></span></div><p class="ap-speeds"></p></div>
+      </div>
+      <p class="crowd-summary" aria-live="polite"></p>
+      <p class="model-note">Assumes each AP delivers about 600 Mbps on 5 GHz and 100 Mbps on 2.4 GHz, shared evenly by the devices on that band. Two of the devices are older models that only support 2.4 GHz, so band steering cannot move them.</p>
+      <noscript><p class="panel-hint">Turn on JavaScript to switch between the unmanaged and managed views.</p></noscript>
+      <figcaption>Figure 9. Twenty devices at a party, with and without load balancing and band steering.</figcaption>
+    </figure>
+
+    <h2>Central management</h2>
+    <p>The tools below only work if something can see the whole network at once. In a business that is a <strong>wireless LAN controller</strong>, either a dedicated box or a cloud service. In a home it is usually the router, or the app that manages a set of <a class="term" href="summary.html#g-ap" data-term="ap">access points</a> or a mesh system. The controller knows how many devices each AP is serving, how busy each <a class="term" href="summary.html#g-channel" data-term="channel">channel</a> is, and how well each device hears each AP, partly from the 802.11k reports devices send back.</p>
+
+    <h2>Load balancing</h2>
+    <p><strong><a class="term" href="summary.html#g-load-balancing" data-term="load-balancing">Load balancing</a></strong> spreads devices across access points instead of letting one AP take everyone. Because the device makes the final choice, the network has to persuade it:</p>
+    <ul>
+      <li>A busy AP can <strong>hold back its reply</strong> when a new device asks to join, so the device tries a neighboring AP instead. Cisco's controllers, for example, let an AP turn away a set number of join attempts once it is over its device limit.</li>
+      <li>For devices already connected, the network can send an <strong>802.11v transition request</strong> suggesting a less busy AP (see <a href="roaming.html">Roaming</a>).</li>
+    </ul>
+    <p>Load balancing only helps devices that can hear another AP well enough. Pushing a phone onto a distant AP with a weak signal would make things worse, so controllers only move devices near the edge between two APs. Vendors also warn that aggressive load balancing can delay <a class="term" href="summary.html#g-roaming" data-term="roaming">roaming</a> for phones on voice calls.</p>
+
+    <h2>Band steering</h2>
+    <p>Most phones and laptops support both 2.4 GHz and 5 GHz, but they often choose 2.4 GHz because its signal looks stronger. <strong><a class="term" href="summary.html#g-band-steering" data-term="band-steering">Band steering</a></strong> nudges these dual-band devices onto 5 GHz (or 6 GHz), where there are more channels and more speed. A common method is for the AP to delay or skip its replies on 2.4 GHz to a device it has also heard on 5 GHz, so the device's first good answer comes from the faster band. Devices that only support 2.4 GHz still connect there as normal.</p>
+
+    <h2>Automatic channel and power adjustment</h2>
+    <p>Controllers also tune the radios themselves, a feature often called <strong>radio resource management</strong>:</p>
+    <ul>
+      <li><strong>Channels:</strong> each AP is given a channel that its neighbors (and the house next door) are not using, so they do not have to take turns. In the example house the 5 GHz radios use channels 36, 149, 100 and 52. On 2.4 GHz there are only three non-overlapping channels for four APs, so AP2 and AP4, the two farthest apart, share channel 6.</li>
+      <li><strong>Transmit power:</strong> power is set just high enough to cover each AP's area. Smaller areas mean less overlap, less <a class="term" href="summary.html#g-co-channel" data-term="co-channel">co-channel interference</a> and fewer <a class="term" href="summary.html#g-sticky-client" data-term="sticky-client">sticky clients</a>. If one AP fails, its neighbors can turn up their power to cover the gap.</li>
+    </ul>
+
+    <div class="callout">
+      <p class="callout-title">Key idea</p>
+      <p>Management cannot create capacity; it shares out what already exists. In Figure 9, the managed network is faster for everyone because AP2 and AP4 were already there, mostly unused. When every AP is full, the fix is another access point, or plugging stationary devices into a wall port.</p>
+    </div>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="prev" href="speeds.html">&larr; Why Speeds Change</a>
+      <a class="next" href="summary.html">Summary / References &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS 582 Final Project</p>
+  </footer>
+  <script src="js/crowd-balancer.js" defer></script>
+  <script src="js/glossary.js" defer></script>
+</body>
+</html>

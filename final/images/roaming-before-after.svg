@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Segoe UI, Arial, sans-serif">
+  <title>Before and after roaming: a phone upstairs on AP1, then on AP4</title>
+  <rect width="800" height="420" fill="#ffffff"/>
+  <rect x="6" y="6" width="385" height="408" rx="12" fill="#f5f7fa" stroke="#d9e2ec"/>
+  <text x="198" y="32" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">Before: stuck on AP1</text>
+  <polygon points="21,96 198,50 376,96" fill="#ffffff" stroke="#1f2933" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="36" y="96" width="325" height="254" fill="#ffffff" stroke="#1f2933" stroke-width="2.5"/>
+  <line x1="36" y1="223" x2="361" y2="223" stroke="#1f2933" stroke-width="2.5"/>
+  <line x1="246" y1="96" x2="246" y2="223" stroke="#9aa5b1" stroke-width="2"/>
+  <polyline points="116,350 130,350 130,334.1 144,334.1 144,318.20000000000005 158,318.20000000000005 158,302.30000000000007 172,302.30000000000007 172,286.4000000000001 186,286.4000000000001 186,270.5000000000001 200,270.5000000000001 200,254.6000000000001 214,254.6000000000001 214,238.7000000000001 228,238.7000000000001 228,222.8000000000001" fill="none" stroke="#9aa5b1" stroke-width="2"/>
+  <g font-size="11" fill="#52606d"><text x="268" y="341">Living room</text><text x="252" y="214">Bedroom</text><text x="46" y="214">Upstairs hallway</text><text x="46" y="341">Stairs</text></g>
+  <polyline points="306,322 124,336 234,212 288,196" fill="none" stroke="#7b8794" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <path d="M278 191 L290 196 L281 205" fill="none" stroke="#7b8794" stroke-width="2" stroke-linecap="round"/>
+  <text x="306" y="312" font-size="10" fill="#7b8794" text-anchor="middle">start</text>
+  <line x1="318" y1="186" x2="301" y2="234" stroke="#cf222e" stroke-width="3" stroke-dasharray="6 5"/>
+  <line x1="318" y1="166" x2="301" y2="113" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <rect x="182" y="240" width="108" height="22" rx="11" fill="#ffffff" stroke="#cf222e"/>
+  <text x="236" y="255" font-size="11" text-anchor="middle" fill="#a40e26"><tspan font-weight="700">AP1: -80 dBm</tspan></text>
+  <rect x="156" y="122" width="132" height="22" rx="11" fill="#ffffff" stroke="#9aa5b1"/>
+  <text x="222" y="137" font-size="11" text-anchor="middle" fill="#52606d">AP4: -48 dBm, unused</text>
+  <rect x="279" y="223" width="44" height="14" rx="7" fill="#1f6feb"/><text x="301" y="233.5" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">AP1</text>
+  <rect x="279" y="96" width="44" height="14" rx="7" fill="#1f6feb"/><text x="301" y="106.5" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">AP4</text>
+  <circle cx="304" cy="164" r="7" fill="#1f2933"/>
+  <rect x="297" y="173" width="14" height="26" rx="6" fill="#1f2933"/>
+  <rect x="313" y="166" width="11" height="19" rx="2.5" fill="#ffffff" stroke="#1f6feb" stroke-width="2"/>
+  <text x="198" y="372" font-size="12" fill="#1f2933" text-anchor="middle">The phone is now upstairs, but it is still</text>
+  <text x="198" y="388" font-size="12" fill="#1f2933" text-anchor="middle">holding on to AP1 through the floor.</text>
+  <text x="198" y="404" font-size="12" fill="#1f2933" text-anchor="middle">Weak signal, slow and choppy video call.</text>
+  <rect x="409" y="6" width="385" height="408" rx="12" fill="#f5f7fa" stroke="#d9e2ec"/>
+  <text x="601" y="32" font-size="15" font-weight="700" fill="#1f2933" text-anchor="middle">After: roamed to AP4</text>
+  <polygon points="424,96 601,50 779,96" fill="#ffffff" stroke="#1f2933" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="439" y="96" width="325" height="254" fill="#ffffff" stroke="#1f2933" stroke-width="2.5"/>
+  <line x1="439" y1="223" x2="764" y2="223" stroke="#1f2933" stroke-width="2.5"/>
+  <line x1="649" y1="96" x2="649" y2="223" stroke="#9aa5b1" stroke-width="2"/>
+  <polyline points="519,350 533,350 533,334.1 547,334.1 547,318.20000000000005 561,318.20000000000005 561,302.30000000000007 575,302.30000000000007 575,286.4000000000001 589,286.4000000000001 589,270.5000000000001 603,270.5000000000001 603,254.6000000000001 617,254.6000000000001 617,238.7000000000001 631,238.7000000000001 631,222.8000000000001" fill="none" stroke="#9aa5b1" stroke-width="2"/>
+  <g font-size="11" fill="#52606d"><text x="671" y="341">Living room</text><text x="655" y="214">Bedroom</text><text x="449" y="214">Upstairs hallway</text><text x="449" y="341">Stairs</text></g>
+  <polyline points="709,322 527,336 637,212 691,196" fill="none" stroke="#7b8794" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <path d="M681 191 L693 196 L684 205" fill="none" stroke="#7b8794" stroke-width="2" stroke-linecap="round"/>
+  <text x="709" y="312" font-size="10" fill="#7b8794" text-anchor="middle">start</text>
+  <line x1="721" y1="166" x2="704" y2="113" stroke="#1a7f37" stroke-width="4"/>
+  <rect x="559" y="122" width="132" height="22" rx="11" fill="#ffffff" stroke="#1a7f37"/>
+  <text x="625" y="137" font-size="11" text-anchor="middle" fill="#1a7f37"><tspan font-weight="700">AP4: -48 dBm</tspan></text>
+  <rect x="682" y="223" width="44" height="14" rx="7" fill="#1f6feb"/><text x="704" y="233.5" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">AP1</text>
+  <rect x="682" y="96" width="44" height="14" rx="7" fill="#1f6feb"/><text x="704" y="106.5" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">AP4</text>
+  <circle cx="707" cy="164" r="7" fill="#1f2933"/>
+  <rect x="700" y="173" width="14" height="26" rx="6" fill="#1f2933"/>
+  <rect x="716" y="166" width="11" height="19" rx="2.5" fill="#ffffff" stroke="#1f6feb" stroke-width="2"/>
+  <text x="601" y="372" font-size="12" fill="#1f2933" text-anchor="middle">The phone has roamed to AP4 in the same</text>
+  <text x="601" y="388" font-size="12" fill="#1f2933" text-anchor="middle">room. Same network, same call, but a</text>
+  <text x="601" y="404" font-size="12" fill="#1f2933" text-anchor="middle">strong signal and a smooth video call.</text>
+</svg>

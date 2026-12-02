@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 860" font-family="Segoe UI, Arial, sans-serif">
+  <title>Floor plans of both floors with access point locations</title>
+  <defs>
+    <clipPath id="floor"><rect x="20" y="40" width="760" height="340"/></clipPath>
+  </defs>
+  <rect width="800" height="860" fill="#ffffff"/>
+
+  <!-- ===== Floor 1 ===== -->
+  <g>
+    <text x="20" y="26" font-size="15" font-weight="700" fill="#1f2933">Floor 1 (ground floor)</text>
+    <g clip-path="url(#floor)" fill="#1f6feb" fill-opacity="0.08" stroke="#1f6feb" stroke-opacity="0.35" stroke-dasharray="4 4">
+      <circle cx="640" cy="200" r="200"/>
+      <circle cx="180" cy="130" r="190"/>
+    </g>
+    <g fill="none" stroke="#3e4c59" stroke-width="2">
+      <rect x="20" y="40" width="280" height="180"/>
+      <rect x="300" y="40" width="200" height="180"/>
+      <rect x="500" y="40" width="280" height="340"/>
+      <rect x="20" y="220" width="110" height="160"/>
+      <rect x="130" y="220" width="270" height="160"/>
+      <rect x="400" y="220" width="100" height="160"/>
+    </g>
+    <g stroke="#cbd2d9" stroke-width="1.5">
+      <line x1="400" y1="260" x2="500" y2="260"/><line x1="400" y1="276" x2="500" y2="276"/>
+      <line x1="400" y1="292" x2="500" y2="292"/><line x1="400" y1="308" x2="500" y2="308"/>
+      <line x1="400" y1="324" x2="500" y2="324"/><line x1="400" y1="340" x2="500" y2="340"/>
+      <line x1="400" y1="356" x2="500" y2="356"/>
+    </g>
+    <rect x="20" y="40" width="760" height="340" fill="none" stroke="#1f2933" stroke-width="4"/>
+    <line x1="240" y1="380" x2="300" y2="380" stroke="#ffffff" stroke-width="6"/>
+    <path d="M240 380 A60 60 0 0 1 300 320" fill="none" stroke="#9aa5b1" stroke-width="1.5"/>
+
+    <g font-size="14" fill="#52606d" text-anchor="middle">
+      <text x="100" y="65">Kitchen</text>
+      <text x="400" y="65">Dining</text>
+      <text x="640" y="65">Living Room</text>
+      <text x="75" y="245" font-size="12">Network</text>
+      <text x="75" y="260" font-size="12">closet</text>
+      <text x="265" y="275">Entry</text>
+      <text x="450" y="374" font-size="12">Stairs</text>
+      <text x="310" y="372" font-size="11" text-anchor="start" fill="#7b8794">Front door</text>
+      <text x="760" y="325" font-size="11" text-anchor="end">TV wall port</text>
+    </g>
+
+    <g fill="none" stroke="#e8590c" stroke-width="2" stroke-dasharray="7 5">
+      <polyline points="115,290 140,290 140,235 640,235 640,200"/>
+      <polyline points="180,235 180,130"/>
+      <polyline points="640,235 640,300 766,300"/>
+    </g>
+    <polyline points="75,314 75,345 104,345" fill="none" stroke="#7c3aed" stroke-width="3"/>
+    <circle cx="110" cy="345" r="6" fill="#7c3aed"/>
+
+    <rect x="35" y="280" width="80" height="34" rx="3" fill="#3e4c59"/>
+    <text x="75" y="294" font-size="10" fill="#ffffff" text-anchor="middle">Router +</text>
+    <text x="75" y="307" font-size="10" fill="#ffffff" text-anchor="middle">PoE switch</text>
+    <rect x="766" y="295" width="10" height="10" fill="#ffffff" stroke="#1f2933" stroke-width="1.5"/>
+
+    <g font-size="11" font-weight="700" text-anchor="middle">
+      <circle cx="640" cy="200" r="15" fill="#1f6feb"/><text x="640" y="204" fill="#ffffff">AP1</text>
+      <circle cx="180" cy="130" r="15" fill="#1f6feb"/><text x="180" y="134" fill="#ffffff">AP2</text>
+    </g>
+  </g>
+
+  <!-- ===== Floor 2 ===== -->
+  <g transform="translate(0,400)">
+    <text x="20" y="26" font-size="15" font-weight="700" fill="#1f2933">Floor 2 (upstairs)</text>
+    <g clip-path="url(#floor)" fill="#1f6feb" fill-opacity="0.08" stroke="#1f6feb" stroke-opacity="0.35" stroke-dasharray="4 4">
+      <circle cx="300" cy="225" r="190"/>
+      <circle cx="640" cy="200" r="190"/>
+    </g>
+    <g fill="none" stroke="#3e4c59" stroke-width="2">
+      <rect x="20" y="40" width="240" height="160"/>
+      <rect x="260" y="40" width="140" height="160"/>
+      <rect x="400" y="40" width="100" height="160"/>
+      <rect x="500" y="40" width="280" height="340"/>
+      <rect x="20" y="250" width="240" height="130"/>
+      <rect x="260" y="250" width="140" height="130"/>
+      <rect x="400" y="250" width="100" height="130"/>
+    </g>
+    <g stroke="#cbd2d9" stroke-width="1.5">
+      <line x1="400" y1="290" x2="500" y2="290"/><line x1="400" y1="306" x2="500" y2="306"/>
+      <line x1="400" y1="322" x2="500" y2="322"/><line x1="400" y1="338" x2="500" y2="338"/>
+      <line x1="400" y1="354" x2="500" y2="354"/>
+    </g>
+    <rect x="20" y="40" width="760" height="340" fill="none" stroke="#1f2933" stroke-width="4"/>
+
+    <g font-size="14" fill="#52606d" text-anchor="middle">
+      <text x="140" y="65">Bedroom 2</text>
+      <text x="330" y="65">Bath</text>
+      <text x="450" y="65">Laundry</text>
+      <text x="640" y="65">Primary Bedroom</text>
+      <text x="140" y="275">Office</text>
+      <text x="330" y="275">Bedroom 3</text>
+      <text x="450" y="374" font-size="12">Stairs</text>
+      <text x="440" y="218" font-size="11" fill="#7b8794">Hallway</text>
+      <text x="374" y="368" font-size="11" text-anchor="end">Wall port</text>
+    </g>
+
+    <g fill="none" stroke="#e8590c" stroke-width="2" stroke-dasharray="7 5">
+      <polyline points="110,310 215,310 215,225 640,225 640,200"/>
+      <polyline points="385,225 385,370"/>
+    </g>
+    <polyline points="75,320 75,345 104,345" fill="none" stroke="#7c3aed" stroke-width="3"/>
+    <circle cx="110" cy="345" r="6" fill="#7c3aed"/>
+
+    <rect x="40" y="300" width="70" height="20" rx="3" fill="#3e4c59"/>
+    <text x="75" y="314" font-size="10" fill="#ffffff" text-anchor="middle">PoE switch</text>
+    <rect x="380" y="370" width="10" height="10" fill="#ffffff" stroke="#1f2933" stroke-width="1.5"/>
+
+    <g font-size="11" font-weight="700" text-anchor="middle">
+      <circle cx="300" cy="225" r="15" fill="#1f6feb"/><text x="300" y="229" fill="#ffffff">AP3</text>
+      <circle cx="640" cy="200" r="15" fill="#1f6feb"/><text x="640" y="204" fill="#ffffff">AP4</text>
+    </g>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="12" fill="#1f2933">
+    <circle cx="30" cy="811" r="9" fill="#1f6feb"/>
+    <text x="46" y="815">Access point</text>
+    <circle cx="160" cy="811" r="10" fill="#1f6feb" fill-opacity="0.08" stroke="#1f6feb" stroke-opacity="0.5" stroke-dasharray="3 3"/>
+    <text x="178" y="815">Approx. coverage</text>
+    <line x1="300" y1="811" x2="340" y2="811" stroke="#e8590c" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="348" y="815">Ethernet run (PoE)</text>
+    <line x1="480" y1="811" x2="504" y2="811" stroke="#7c3aed" stroke-width="3"/>
+    <circle cx="510" cy="811" r="6" fill="#7c3aed"/>
+    <text x="524" y="815">Uplink riser between floors</text>
+    <rect x="25" y="836" width="10" height="10" fill="#ffffff" stroke="#1f2933" stroke-width="1.5"/>
+    <text x="46" y="845">Wall port</text>
+    <rect x="145" y="833" width="28" height="16" rx="3" fill="#3e4c59"/>
+    <text x="181" y="845">Router / switch</text>
+    <text x="780" y="845" text-anchor="end" fill="#7b8794" font-style="italic">Not to scale</text>
+  </g>
+</svg>
