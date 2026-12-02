@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Speeds Change | How a Home Wireless Network Works</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">How a Home Wireless Network Works</a>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html"><span class="num">1</span> Home</a></li>
+      <li><a href="building-network.html"><span class="num">2</span> The Home Network</a></li>
+      <li><a href="picking-an-ap.html"><span class="num">3</span> How a Device Picks an AP</a></li>
+      <li><a href="roaming.html"><span class="num">4</span> Roaming Between APs</a></li>
+      <li><a href="speeds.html" aria-current="page"><span class="num">5</span> Why Speeds Change</a></li>
+      <li><a href="crowds.html"><span class="num">6</span> How Networks Handle Crowds</a></li>
+      <li><a href="summary.html"><span class="num">7</span> Summary / References</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Why Speeds Change</h1>
+    <p class="lead">Two people on the same Wi-Fi network, in the same house, can get very different speeds. Even one device can be fast in one room and slow in the next. These are the main reasons why.</p>
+
+    <figure>
+      <img src="images/busy-room.svg" alt="Two panels. On the left, a quiet evening: AP1 serves 2 devices, its airtime bar is split in two, and each device gets about 300 Mbps. On the right, a party in the living room: AP1 serves 16 devices, its airtime bar is split into 16 slices, and each device gets about 38 Mbps.">
+      <figcaption>Figure 4. The same access point, shared by 2 devices and by 16. Illustrative numbers.</figcaption>
+    </figure>
+
+    <h3>1. Distance, walls and floors</h3>
+    <p>As the signal gets weaker, the device and the AP switch to a slower, more robust way of encoding data so that it still gets through. A laptop next to AP4 might connect at several hundred megabits per second; the same laptop downstairs in the kitchen, reaching AP4 through the floor, might get a small fraction of that.</p>
+
+    <h3>2. Airtime sharing</h3>
+    <p>All devices on an AP's channel share the same slice of radio spectrum, and they largely take turns using it. The more devices are actively sending or receiving, the smaller each one's share of airtime. Newer standards (Wi-Fi 6 and later) let an AP serve several devices in the same moment in some cases, but the channel is still a shared resource.</p>
+
+    <h3>3. Slow devices</h3>
+    <p>An older smart TV or a device far from the AP sends data at a low rate, so it takes longer to send the same amount of data and uses more airtime. Because airtime is shared, one slow device can slow down every other device on the same AP.</p>
+
+    <h3>4. Co-channel interference</h3>
+    <p>If two access points within hearing range of each other use the same channel, they have to take turns too, even if they belong to different networks. A neighbor's Wi-Fi on your channel counts. Giving nearby APs different channels (for example, AP1 and AP2 on different 5 GHz channels) and keeping transmit power no higher than needed reduces this.</p>
+
+    <h3>5. Wired uplink bottleneck</h3>
+    <p>An access point can only be as fast as the wired connection behind it. Both upstairs APs share the single 1 Gbps uplink to the main switch, and everyone in the house shares the internet plan. If the plan is 500 Mbps, no device can download faster than that, however strong its Wi-Fi is. An old cable or a 100 Mbps switch port can quietly cap an AP as well.</p>
+
+    <h3>6. Wired vs. wireless</h3>
+    <p>A device plugged into a wall port gets its own dedicated link to the switch: no airtime sharing, no interference and no weak signal. That is why the TV and the office desktop in the example house are wired, which also frees up airtime for the devices that have to be wireless.</p>
+
+    <h2>Summary of factors</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Factor</th><th scope="col">What causes it</th><th scope="col">Effect on users</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Distance, walls, floors</th><td>Signal weakens as it travels and passes through materials</td><td>Lower data rate for that device</td></tr>
+          <tr><th scope="row">Airtime sharing</th><td>Many active devices on one AP and channel</td><td>Each device gets a smaller share</td></tr>
+          <tr><th scope="row">Slow devices</th><td>Old or distant devices transmitting at low rates</td><td>Everyone on that AP slows down</td></tr>
+          <tr><th scope="row">Co-channel interference</th><td>Nearby APs (yours or a neighbor's) on the same channel</td><td>APs take turns, so everyone gets less airtime</td></tr>
+          <tr><th scope="row">Wired uplink bottleneck</th><td>Shared uplink, slow cable or port, internet plan limit</td><td>A speed cap no matter how good the Wi-Fi is</td></tr>
+          <tr><th scope="row">Wired vs. wireless</th><td>Wall ports give a dedicated connection</td><td>Wired devices are faster and more consistent</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="prev" href="roaming.html">&larr; Roaming Between APs</a>
+      <a class="next" href="crowds.html">How Networks Handle Crowds &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS 582 Final Project</p>
+  </footer>
+</body>
+</html>

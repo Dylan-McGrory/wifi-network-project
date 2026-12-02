@@ -3,20 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Draft 2 | How a Large-Building Wireless Network Works</title>
-  <link rel="stylesheet" href="../css/landing.css">
+  <title>How a Home Wireless Network Works</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">How a Home Wireless Network Works</a>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html" aria-current="page"><span class="num">1</span> Home</a></li>
+      <li><a href="building-network.html"><span class="num">2</span> The Home Network</a></li>
+      <li><a href="picking-an-ap.html"><span class="num">3</span> How a Device Picks an AP</a></li>
+      <li><a href="roaming.html"><span class="num">4</span> Roaming Between APs</a></li>
+      <li><a href="speeds.html"><span class="num">5</span> Why Speeds Change</a></li>
+      <li><a href="crowds.html"><span class="num">6</span> How Networks Handle Crowds</a></li>
+      <li><a href="summary.html"><span class="num">7</span> Summary / References</a></li>
+    </ul>
+  </nav>
+
   <main>
-    <h1>Draft 2: Core Content and Diagrams</h1>
-    <div class="notice">
-      <p><strong>This version has not been published yet.</strong></p>
-      <p>Planned for this version: Complete Building Network and How a Device Picks an AP pages with full diagrams, a first draft of Why Speeds Change, and a consistent visual style.</p>
-    </div>
-    <a class="back" href="../index.html">&larr; All versions</a>
+    <h1>How a Home Wireless Network Works</h1>
+    <p class="lead">A busy household can have dozens of connected devices spread across two floors: phones, laptops, TVs, game consoles, speakers and smart-home gadgets, all expecting Wi-Fi to simply work. This site walks through a two-story house wired the way a well-built network should be: a wired backbone of switches and Ethernet cable, feeding four ceiling-mounted wireless access points (APs). The same design is used at much larger scale in offices, campuses and hospitals.</p>
+
+    <section>
+      <h2>Three guiding questions</h2>
+      <ol class="questions">
+        <li>
+          <strong>How is the network built?</strong>
+          <span>How the access points, switches and Ethernet cabling connect throughout the house.</span>
+        </li>
+        <li>
+          <strong>Why did my device connect to <em>that</em> access point?</strong>
+          <span>How devices choose an AP based on signal strength (RSSI), band (2.4 / 5 / 6 GHz) and network guidance, and how roaming works as people move around the house.</span>
+        </li>
+        <li>
+          <strong>Why does my speed change?</strong>
+          <span>How distance, walls and floors, the number of devices sharing an AP, interference between APs, slow devices and wired uplink bottlenecks affect each device's connection speed.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>The example house</h2>
+      <p>Every page uses the same two-story house:</p>
+      <ul>
+        <li>A <strong>network closet</strong> on the ground floor holds the modem, the router and the main PoE switch.</li>
+        <li>A second <strong>PoE switch</strong> in the upstairs office is connected to the main switch by a single <strong>uplink</strong> cable.</li>
+        <li><strong>Four access points</strong>, two per floor, are mounted on the ceilings and powered over their Ethernet cables.</li>
+        <li><strong>Wall ports</strong> give the TV, the office desktop and a bedroom a wired connection.</li>
+      </ul>
+      <p>See <a href="building-network.html">The Home Network</a> for the full diagram.</p>
+    </section>
+
+    <section>
+      <h2>Site map</h2>
+      <ol class="sitemap">
+        <li><a href="building-network.html">The Home Network</a>: the wired backbone and where the APs live.</li>
+        <li><a href="picking-an-ap.html">How a Device Picks an AP</a>: signal strength, bands and the default selection rule.</li>
+        <li><a href="roaming.html">Roaming Between APs</a>: what happens as you walk through the house.</li>
+        <li><a href="speeds.html">Why Speeds Change</a>: the factors that raise or lower each device's speed.</li>
+        <li><a href="crowds.html">How Networks Handle Crowds</a>: managing many devices at once.</li>
+        <li><a href="summary.html">Summary / References</a>: key takeaways and sources.</li>
+      </ol>
+    </section>
+
+    <nav class="pager" aria-label="Page navigation">
+      <span></span>
+      <a class="next" href="building-network.html">The Home Network &rarr;</a>
+    </nav>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <p>CS 582 Final Project</p>
   </footer>
 </body>

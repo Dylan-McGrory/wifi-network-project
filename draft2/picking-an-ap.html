@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How a Device Picks an AP | How a Home Wireless Network Works</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">How a Home Wireless Network Works</a>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html"><span class="num">1</span> Home</a></li>
+      <li><a href="building-network.html"><span class="num">2</span> The Home Network</a></li>
+      <li><a href="picking-an-ap.html" aria-current="page"><span class="num">3</span> How a Device Picks an AP</a></li>
+      <li><a href="roaming.html"><span class="num">4</span> Roaming Between APs</a></li>
+      <li><a href="speeds.html"><span class="num">5</span> Why Speeds Change</a></li>
+      <li><a href="crowds.html"><span class="num">6</span> How Networks Handle Crowds</a></li>
+      <li><a href="summary.html"><span class="num">7</span> Summary / References</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>How a Device Picks an AP</h1>
+    <p class="lead">Walk into the kitchen with your phone and it can usually hear several access points at once, each at a different strength. This page explains what your phone measures and how it decides which AP to join.</p>
+
+    <h2>What your device hears</h2>
+    <p>Every access point announces itself several times a second with a short radio message called a <strong>beacon</strong>, which carries the network name (SSID). Devices also send out <strong>probe requests</strong> asking which networks are nearby. In the example house all four APs share one SSID, so your phone sees four possible connections to the same network and has to choose one.</p>
+
+    <figure>
+      <img src="images/ap-selection.svg" alt="A phone in the kitchen hears three access points. AP2 in the same room is at -55 dBm, strong. AP1 in the living room, through a wall, is at -68 dBm, fair. AP4 upstairs, through the floor, is at -80 dBm, weak. The phone joins AP2 because its signal is strongest.">
+      <figcaption>Figure 3. From the kitchen, the phone hears three APs at different strengths and joins the strongest one.</figcaption>
+    </figure>
+
+    <h2>Signal strength: RSSI and dBm</h2>
+    <p>Your device measures how strong each AP's signal is when it arrives. This is called <strong>RSSI</strong> (received signal strength indicator) and is usually reported in <strong>dBm</strong>, decibels relative to one milliwatt. Wi-Fi signals are tiny, so the numbers are always negative: the closer to zero, the stronger the signal.</p>
+    <p>The scale is logarithmic. Every 3 dB is roughly a doubling or halving of power, and every 10 dB is a factor of 10. That is why -55 dBm is about 300 times stronger than -80 dBm, even though the numbers look close.</p>
+    <div class="table-wrap">
+      <table class="signal-scale">
+        <thead>
+          <tr><th scope="col">Signal (dBm)</th><th scope="col">Quality</th><th scope="col">What it is like</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>-30 to -50</td><td><span class="swatch" style="background:#1a7f37"></span>Excellent</td><td>In the same room as the AP. Full speed.</td></tr>
+          <tr><td>-50 to -67</td><td><span class="swatch" style="background:#2da44e"></span>Good</td><td>Video calls and streaming work well. Networks are often designed so every room gets at least -67 dBm.</td></tr>
+          <tr><td>-67 to -75</td><td><span class="swatch" style="background:#d4a72c"></span>Fair</td><td>Browsing is fine, but video may drop quality.</td></tr>
+          <tr><td>-75 to -85</td><td><span class="swatch" style="background:#e8590c"></span>Weak</td><td>Slow and unreliable.</td></tr>
+          <tr><td>Below -85</td><td><span class="swatch" style="background:#cf222e"></span>Unusable</td><td>Frequent drops, or no connection at all.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>These ranges are common rules of thumb; exact cutoffs vary by device and vendor. Signal gets weaker with <strong>distance</strong>, and with everything it passes through: drywall a little, brick, concrete and floors a lot, and metal (like a refrigerator) most of all.</p>
+
+    <h2>The three Wi-Fi bands</h2>
+    <p>Most access points transmit on more than one frequency band at the same time. Each band trades range for speed:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Band</th><th scope="col">Range and walls</th><th scope="col">Speed</th><th scope="col">Room on the band</th><th scope="col">Which devices</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">2.4 GHz</th><td>Longest range; best through walls and floors</td><td>Slowest</td><td>Only 3 non-overlapping channels, shared with neighbors' Wi-Fi, Bluetooth and microwave ovens</td><td>Almost every Wi-Fi device</td></tr>
+          <tr><th scope="row">5 GHz</th><td>Medium range</td><td>Fast</td><td>About two dozen channels, so much less crowded</td><td>Most phones and laptops from the last decade</td></tr>
+          <tr><th scope="row">6 GHz</th><td>Shortest range; weakest through walls</td><td>Fastest</td><td>The most room, and only newer devices use it</td><td>Wi-Fi 6E and Wi-Fi 7 devices</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>So a device is really making two choices: <em>which AP</em> and <em>which band</em> on that AP.</p>
+
+    <h2>The default rule: strongest signal wins</h2>
+    <p>When a device first connects, it ranks the APs it can hear by signal strength and joins the strongest one. In Figure 3, the phone picks AP2 at -55 dBm. Many devices also give 5 GHz and 6 GHz a small preference when their signal is good enough, because those bands are faster.</p>
+    <div class="callout">
+      <p class="callout-title">Key idea</p>
+      <p>The <em>device</em> makes the choice, not the access point or the router. The network can only influence it.</p>
+    </div>
+    <p>Strongest-signal-wins is simple, but it is not always the best choice:</p>
+    <ul>
+      <li><strong>Strongest is not always least busy.</strong> If AP2 is already serving a dozen devices, AP1 at -68 dBm might actually give you a faster connection.</li>
+      <li><strong>2.4 GHz can look stronger than it is useful.</strong> It travels farther, so it often shows the highest signal, even when 5 GHz would be much faster.</li>
+      <li><strong>Devices are slow to change their minds.</strong> Once connected, a phone often keeps its AP after you walk away from it. This is covered on the <a href="roaming.html">Roaming</a> page.</li>
+    </ul>
+
+    <h2>How the network can guide devices</h2>
+    <p>Since the device decides, a well-managed network gives it hints. <strong>Band steering</strong> nudges capable devices toward 5 or 6 GHz, and the <strong>802.11k</strong> and <strong>802.11v</strong> standards let an AP tell a device which nearby APs are available or suggest that it move. These are covered on the <a href="roaming.html">Roaming</a> and <a href="crowds.html">Crowds</a> pages.</p>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="prev" href="building-network.html">&larr; The Home Network</a>
+      <a class="next" href="roaming.html">Roaming Between APs &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS 582 Final Project</p>
+  </footer>
+</body>
+</html>

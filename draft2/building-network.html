@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Home Network | How a Home Wireless Network Works</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="index.html">How a Home Wireless Network Works</a>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html"><span class="num">1</span> Home</a></li>
+      <li><a href="building-network.html" aria-current="page"><span class="num">2</span> The Home Network</a></li>
+      <li><a href="picking-an-ap.html"><span class="num">3</span> How a Device Picks an AP</a></li>
+      <li><a href="roaming.html"><span class="num">4</span> Roaming Between APs</a></li>
+      <li><a href="speeds.html"><span class="num">5</span> Why Speeds Change</a></li>
+      <li><a href="crowds.html"><span class="num">6</span> How Networks Handle Crowds</a></li>
+      <li><a href="summary.html"><span class="num">7</span> Summary / References</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>The Home Network</h1>
+    <p class="lead">Wi-Fi is only the last few meters of the trip. Behind every access point is a wired network that carries traffic between the APs, the wired devices and the internet. This page shows how that wired backbone is built in a two-story house, and how the wireless side plugs into it.</p>
+
+    <figure>
+      <img src="images/house-network.svg" alt="Cutaway of a two-story house. In the ground-floor network closet, the internet line enters a modem, which connects to a router and then a PoE switch. Ethernet runs in the ceiling lead from that switch to AP2 in the kitchen, AP1 in the living room and a wall port behind the TV. A purple uplink cable runs from the main switch up to a second PoE switch in the upstairs office, which feeds AP3 in the hallway, AP4 in the primary bedroom and the office desktop. Phones and laptops connect to the nearest AP over Wi-Fi.">
+      <figcaption>Figure 1. Cutaway of the example house. Orange dashed lines are Ethernet runs, the purple line is the uplink between floors, and blue arcs are Wi-Fi.</figcaption>
+    </figure>
+
+    <h2>What each part does</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Component</th><th scope="col">Where it is</th><th scope="col">What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Modem</th><td>Network closet</td><td>Converts the internet provider's signal (cable, fiber or DSL) into Ethernet. It is the house's single link to the internet.</td></tr>
+          <tr><th scope="row">Router</th><td>Network closet</td><td>The gateway between the home network and the internet. It hands out IP addresses to devices (DHCP), lets every device share one public IP address (NAT) and acts as a firewall.</td></tr>
+          <tr><th scope="row">Main PoE switch</th><td>Network closet</td><td>The center of the wired network. Every cable in the house ends here, directly or through the upstairs switch. It also powers the ground-floor APs.</td></tr>
+          <tr><th scope="row">Upstairs PoE switch</th><td>Office</td><td>Extends the wired network to the second floor, so only one cable has to run between floors. It powers the upstairs APs.</td></tr>
+          <tr><th scope="row">Uplink</th><td>Inside the walls, between floors</td><td>The single Ethernet link between the two switches. All upstairs traffic shares it.</td></tr>
+          <tr><th scope="row">Ethernet runs</th><td>Walls and ceilings</td><td>Cables (typically Cat6) from a switch to each AP or wall port. Each run can be up to 100 m (328 ft) long.</td></tr>
+          <tr><th scope="row">Access points (AP1&ndash;AP4)</th><td>Ceilings, two per floor</td><td>Translate between wired Ethernet and Wi-Fi radio. All four broadcast the same network name (SSID), so the house looks like one network to your devices.</td></tr>
+          <tr><th scope="row">Wall ports</th><td>Living room, office, bedroom 3</td><td>Ethernet jacks wired back to a switch, for devices that stay in one place, like a TV, a desktop or a game console.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Power over Ethernet (PoE)</h2>
+    <p>Access points work best high on the ceiling, where there is usually no power outlet. Power over Ethernet solves this: the switch sends electrical power down the same Ethernet cable that carries the data, so each AP needs only one cable.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Standard</th><th scope="col">Common name</th><th scope="col">Power from the switch port</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">IEEE 802.3af</th><td>PoE</td><td>Up to 15.4 W</td></tr>
+          <tr><th scope="row">IEEE 802.3at</th><td>PoE+</td><td>Up to 30 W</td></tr>
+          <tr><th scope="row">IEEE 802.3bt</th><td>PoE++ (Types 3 and 4)</td><td>Up to 60 W or 90 W</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Newer Wi-Fi 6, 6E and 7 access points often need PoE+ or more, so the switch has to match the APs it powers.</p>
+
+    <h2>How the wired and wireless sides connect</h2>
+    <p>Follow the data when someone on a video call in the primary bedroom sends a frame of video:</p>
+    <ol class="path">
+      <li>The laptop sends it to <strong>AP4</strong> on the bedroom ceiling. <span class="link-type wifi">Wi-Fi</span></li>
+      <li>AP4 passes it down its Ethernet run to the <strong>upstairs PoE switch</strong>. <span class="link-type ethernet">Ethernet</span></li>
+      <li>The upstairs switch sends it down the <strong>uplink</strong> to the main switch in the network closet. <span class="link-type uplink">Uplink</span></li>
+      <li>The <strong>main switch</strong> forwards it to the <strong>router</strong>. <span class="link-type ethernet">Ethernet</span></li>
+      <li>The router sends it through the <strong>modem</strong> and out to the internet. The reply comes back along the same path in reverse.</li>
+    </ol>
+    <div class="callout">
+      <p class="callout-title">Key idea</p>
+      <p>Only the first hop is wireless. Everything after the access point is wired, so the quality of the wired backbone matters just as much as the Wi-Fi.</p>
+    </div>
+
+    <h2>Why several wired APs instead of one router?</h2>
+    <p>Many homes use a single Wi-Fi router in one corner. Its signal has to pass through walls and a floor to reach the far rooms, and devices there end up with a weak, slow connection. Putting several APs close to where people actually are, and wiring each one back to a switch, gives every room a strong signal and gives every AP a full-speed wired connection.</p>
+    <p>Mesh Wi-Fi systems use the same idea, but their units usually talk to each other over Wi-Fi instead of Ethernet. They are easier to install, but the wireless links between units use up some of the available airtime.</p>
+
+    <h2>Floor plans</h2>
+    <p>The same house seen from above, showing where each AP sits and roughly how far its signal reaches. The purple dot marks where the uplink cable passes between floors.</p>
+    <figure>
+      <img src="images/floor-plans.svg" alt="Two floor plans. Floor 1: kitchen with AP2, dining room, living room with AP1 and a TV wall port, entry with front door, stairs, and a network closet with the router and PoE switch. Floor 2: bedroom 2, bath, laundry, primary bedroom with AP4, a hallway with AP3, an office with the upstairs PoE switch, bedroom 3 with a wall port, and stairs. Dashed circles show each AP's approximate coverage.">
+      <figcaption>Figure 2. Floor plans for both floors. Not to scale.</figcaption>
+    </figure>
+
+    <h2>From a house to a large building</h2>
+    <p>An office building or campus uses the same building blocks, just many more of them:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">In this house</th><th scope="col">In a large building</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Network closet with the router and main switch</td><td>A main equipment room with core switches, routers and firewalls</td></tr>
+          <tr><td>One switch upstairs</td><td>A wiring closet with one or more switches on every floor</td></tr>
+          <tr><td>One copper uplink between floors (typically 1 Gbps)</td><td>Fiber uplinks from each floor to the core, often 10 Gbps or faster</td></tr>
+          <tr><td>Four APs</td><td>Hundreds or thousands of APs, managed centrally by a controller</td></tr>
+          <tr><td>A family and occasional guests</td><td>Hundreds of people per floor</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="prev" href="index.html">&larr; Home</a>
+      <a class="next" href="picking-an-ap.html">How a Device Picks an AP &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS 582 Final Project</p>
+  </footer>
+</body>
+</html>
